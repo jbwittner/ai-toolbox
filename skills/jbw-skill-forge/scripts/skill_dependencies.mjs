@@ -4,12 +4,17 @@
 //
 // Usage: node skill_dependencies.mjs (--write | --check) [--root <repo>] [--output <file>]
 
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { extractFrontMatter, parseDependsOn, parseYaml } from './validate_skill.mjs';
 
-const DEFAULT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+// Default root: the Git working copy the command runs in (not the folder of an installed plugin).
+function defaultRoot() {
+  const top = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' });
+  if (top.status !== 0) throw new Error('not inside a Git working copy: pass --root <repo>');
+  return top.stdout.trim();
+}
 const DEFAULT_OUTPUT = path.join('docs', 'diagrams', 'skill-dependencies.svg');
 const WIDTH = 1500;
 const MARGIN = 60;
@@ -26,7 +31,7 @@ Usage:
 Options:
   --write           write the SVG file
   --check           exit with code 1 if the SVG file is missing or out of date (CI mode)
-  --root <dir>      repository root (default: three levels above this script)
+  --root <dir>      repository root (default: top of the current Git working copy)
   --output <file>   SVG path, relative to the root (default: ${DEFAULT_OUTPUT})
   --help, -h        show this help
 
@@ -151,7 +156,7 @@ function buildSvg(skills, levels) {
 
 function main(argv) {
   let mode = null;
-  let root = DEFAULT_ROOT;
+  let root = null;
   let output = DEFAULT_OUTPUT;
   for (let k = 0; k < argv.length; k++) {
     const a = argv[k];
@@ -165,25 +170,26 @@ function main(argv) {
   }
   if (!mode) { console.error(`Choose --write or --check.\n\n${HELP}`); return 2; }
 
-  let svg;
   try {
+    root ??= defaultRoot();
     const skills = loadSkills(root);
-    svg = buildSvg(skills, computeLevels(skills));
+    const svg = buildSvg(skills, computeLevels(skills));
+    const target = path.resolve(root, output);
+    const label = path.relative(process.cwd(), target) || target;
+    const current = existsSync(target) ? readFileSync(target, 'utf8') : null;
+    if (mode === 'check') {
+      if (current === svg) { console.log(`✔ ${label} is up to date`); return 0; }
+      console.error(`✖ ${label} is ${current === null ? 'missing' : 'out of date'}: run node skills/jbw-skill-forge/scripts/skill_dependencies.mjs --write`);
+      return 1;
+    }
+    mkdirSync(path.dirname(target), { recursive: true });
+    writeFileSync(target, svg);
+    console.log(`✔ ${label} ${current === svg ? 'already up to date' : 'written'}`);
+    return 0;
   } catch (e) {
     console.error(`✖ ${e.message}`);
     return e.message.startsWith('dependency cycle') ? 1 : 2;
   }
-  const target = path.resolve(root, output);
-  const label = path.relative(process.cwd(), target) || target;
-  const current = existsSync(target) ? readFileSync(target, 'utf8') : null;
-  if (mode === 'check') {
-    if (current === svg) { console.log(`✔ ${label} is up to date`); return 0; }
-    console.error(`✖ ${label} is ${current === null ? 'missing' : 'out of date'}: run node skills/jbw-skill-forge/scripts/skill_dependencies.mjs --write`);
-    return 1;
-  }
-  writeFileSync(target, svg);
-  console.log(`✔ ${label} ${current === svg ? 'already up to date' : 'written'}`);
-  return 0;
 }
 
 process.exitCode = main(process.argv.slice(2));

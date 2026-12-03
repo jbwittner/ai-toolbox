@@ -17,7 +17,7 @@
       "id": "positive-03",
       "type": "positive",
       "query": "Before I commit, check that skills/jbw-project-summarize-meeting is compliant.",
-      "expected": "The skill triggers, runs the validator in strict mode on the folder, goes through the manual checklist and reports the items to fix."
+      "expected": "The skill triggers, runs the validator in strict mode on the folder, goes through the manual checklist and reports the items to fix, without changing any file."
     },
     {
       "id": "positive-04",
@@ -36,6 +36,18 @@
       "type": "negative",
       "query": "Write an AGENTS.md file for my Spring Boot project.",
       "expected": "The skill does not trigger: a project instruction file is not a plugin skill."
+    },
+    {
+      "id": "negative-04",
+      "type": "negative",
+      "query": "Create a skill in my homelab_gitops repo that checks the Helm values before a merge.",
+      "expected": "The skill does not trigger: the skill belongs to another repository, whose naming and layout are not ai-toolbox's."
+    },
+    {
+      "id": "negative-05",
+      "type": "negative",
+      "query": "Write a Claude Code subagent that reviews my pull requests.",
+      "expected": "The skill does not trigger: a subagent definition is not a jbw- skill."
     },
     {
       "id": "negative-03",

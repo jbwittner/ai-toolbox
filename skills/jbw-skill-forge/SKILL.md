@@ -1,9 +1,9 @@
 ---
 name: jbw-skill-forge
-description: Forges the ai-toolbox plugin skills end to end (domain-verb naming, portable agentskills.io SKILL.md, test cases, strict validation). Use when the user wants to add a new jbw- skill, rename or restructure an existing skill, fix a description that does not trigger at the right time, or check a skill before committing it.
+description: Forges the jbw- skills of the ai-toolbox plugin repository end to end (domain-verb naming, portable agentskills.io SKILL.md, test cases, strict validation, dependency diagram). Use when, in the ai-toolbox repository, the user wants to add a new jbw- skill, rename or restructure a jbw- skill, fix a jbw- skill description that does not trigger at the right time, or check a jbw- skill before committing it.
 metadata:
   author: jbwittner
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Skill forge
@@ -20,7 +20,8 @@ Meta-skill of the `ai-toolbox` plugin (domain `skill`, verb `forge`): it sets th
 ## When not to use
 
 - Use an existing skill for its business task: call that skill directly.
-- Write a one-off prompt, a project instruction file (such as `AGENTS.md`) or an agent: these are not skills.
+- Write a skill for another project or repository: its naming, layout and manifests are not ai-toolbox's; use a general skill-authoring approach instead.
+- Write a one-off prompt, a project instruction file (such as `AGENTS.md`), a subagent or an agent definition: these are not skills.
 
 ## Mandatory steps
 
@@ -29,12 +30,16 @@ Meta-skill of the `ai-toolbox` plugin (domain `skill`, verb `forge`): it sets th
 3. **Create the tree** in the repository `skills/<name>/`: `SKILL.md` and `tests/test-cases.json` (mandatory), then `references/`, `templates/`, `scripts/` only if they are useful.
 4. **Write `SKILL.md`** from the template `templates/SKILL-template.md`, following the writing rules below.
 5. **Write the test cases** in `tests/test-cases.json` using the format described in `references/checklist.md`: at least two positive and two negative realistic cases, the negative ones being **close** requests (same vocabulary, different intent).
-6. **Validate automatically**: run the script `scripts/validate_skill.mjs` with Node on the skill folder, with the `--strict` option. From the repository root, the command is `node <this-skill-folder>/scripts/validate_skill.mjs <skill-folder> --strict`. Fix until the result is valid.
+6. **Validate automatically**: run the script `scripts/validate_skill.mjs` with Node on the skill folder, with the `--strict` option, from the root of the ai-toolbox working copy (not from an installed copy of the plugin): `node skills/jbw-skill-forge/scripts/validate_skill.mjs <skill-folder> --strict`. Fix until the result is valid.
 7. **Go through the manual checklist** in `references/checklist.md` and fix every unmet item.
-8. **Update the repository**: skill row in the skills table of the root `README.md`; if the skill cites or relies on another skill, list it in `metadata.depends-on` (comma-separated names) and regenerate the dependency diagram with `node <this-skill-folder>/scripts/skill_dependencies.mjs --write`; version in the four plugin manifests if the change is to be released.
+8. **Update the repository**: skill row in the skills table of the root `README.md`; if the skill cites or relies on another skill, list it in `metadata.depends-on` (comma-separated names) and regenerate the dependency diagram from the repository root with `node skills/jbw-skill-forge/scripts/skill_dependencies.mjs --write`; version in the four plugin manifests if the change is to be released.
 9. **Report** to the user: files created or changed, validator result, checklist items still open.
 
-For a **review** of an existing skill, apply steps 4 to 9 to that skill; for a **rename**, rename the folder and `name` together, update `skill` in the test cases, the `README.md` and every mention in other skills.
+Other requests:
+
+- **Check or review** a skill ("is it compliant?", "review this skill"): run steps 6 and 7 and report the findings only; change files only if the user asks, then apply steps 4 to 9 to those changes.
+- **Revise** a skill (rewrite a description, add a step): apply steps 4 to 9 to that skill.
+- **Rename** a skill: rename the folder and `name` together, update `skill` in the test cases, the `README.md`, every `metadata.depends-on` and every mention in other skills, then regenerate the dependency diagram.
 
 ## Naming convention
 
