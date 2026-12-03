@@ -32,7 +32,7 @@ Meta-skill of the `ai-toolbox` plugin (domain `skill`, verb `forge`): it sets th
 5. **Write the test cases** in `tests/test-cases.json` using the format described in `references/checklist.md`: at least two positive and two negative realistic cases, the negative ones being **close** requests (same vocabulary, different intent).
 6. **Validate automatically**: run the script `scripts/validate_skill.mjs` with Node on the skill folder, with the `--strict` option, from the root of the ai-toolbox working copy (not from an installed copy of the plugin): `node skills/jbw-skill-forge/scripts/validate_skill.mjs <skill-folder> --strict`. Fix until the result is valid.
 7. **Go through the manual checklist** in `references/checklist.md` and fix every unmet item.
-8. **Update the repository**: skill row in the skills table of the root `README.md`; if the skill cites or relies on another skill, list it in `metadata.depends-on` (comma-separated names) and regenerate the dependency diagram from the repository root with `node skills/jbw-skill-forge/scripts/skill_dependencies.mjs --write`; version in the four plugin manifests if the change is to be released.
+8. **Update the repository**: skill row in the skills table of the root `README.md`; if the skill follows another skill during its steps, list it in `metadata.depends-on` (comma-separated names) and regenerate the dependency diagram from the repository root with `node skills/jbw-skill-forge/scripts/skill_dependencies.mjs --write`; version in the four plugin manifests if the change is to be released.
 9. **Report** to the user: files created or changed, validator result, checklist items still open.
 
 Other requests:
@@ -65,7 +65,7 @@ Examples: `jbw-skill-forge`, `jbw-git-apply-conventions`, `jbw-git-write-commit`
 
 - `SKILL.md` starts with YAML front matter between two `---` lines.
 - Allowed keys: `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`. Any other information (author, version, tags, platform-specific settings) goes **under `metadata`**, as text values.
-- `metadata.depends-on`: comma-separated names of the skills this skill cites or relies on; the validator checks they exist.
+- `metadata.depends-on`: comma-separated names of the skills this skill follows during its steps (a pointer to another skill in "When not to use" does not count, which also avoids cycles); the validator checks they exist.
 - `name`: lowercase letters, digits and hyphens; no leading, trailing or double hyphen; equal to the folder; follows the naming convention.
 - `description`: 1024 characters max, no angle brackets; quote the value if it contains ":" followed by a space.
 - Avoid `allowed-tools`: experimental and not portable.

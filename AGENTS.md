@@ -24,7 +24,7 @@ skills/jbw-<domain>-<verb>[-<object>]/
 - Keep `.claude-plugin/marketplace.json` and `.github/plugin/marketplace.json` **identical**.
 - Name, version and description must match across `plugin.json` and `marketplace.json` (`metadata` and the `plugins[]` entry).
 - Adding, renaming or removing a skill ⇒ update the **skills table** in `README.md`.
-- A skill that cites or relies on another one declares it in `metadata.depends-on` (comma-separated skill names) ⇒ regenerate `docs/diagrams/skill-dependencies.svg` with `node skills/jbw-skill-forge/scripts/skill_dependencies.mjs --write` (CI checks it is up to date).
+- A skill that follows another one during its steps declares it in `metadata.depends-on` (a pointer in "When not to use" does not count) (comma-separated skill names) ⇒ regenerate `docs/diagrams/skill-dependencies.svg` with `node skills/jbw-skill-forge/scripts/skill_dependencies.mjs --write` (CI checks it is up to date).
 
 ## Skill writing rules
 
