@@ -1,54 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
-  <title>ai-toolbox plugin context</title>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" role="img"
+     viewBox="0 0 1500 880" width="1500" height="880"
+     aria-labelledby="context-title context-desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18">
+  <title id="context-title">ai-toolbox plugin: context view</title>
+  <desc id="context-desc">The author writes skills in the GitHub repository jbwittner/ai-toolbox, which holds the manifests, the skills, the jbw-skill-forge meta-skill and the CI. Claude Code, GitHub Copilot and Hermes Agent load the skills in the same SKILL.md format.</desc>
+
   <defs>
-    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    <marker id="context-arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14"
+            refX="12" refY="7" orient="auto">
+      <path d="M0,0 L14,7 L0,14 z" fill="#475569"/>
     </marker>
   </defs>
-  <rect width="880" height="420" fill="#ffffff"/>
 
-  <!-- Author -->
-  <rect x="30" y="170" width="150" height="70" rx="10" fill="#f1f5f9" stroke="#475569"/>
-  <text x="105" y="200" text-anchor="middle" font-weight="600" fill="#0f172a">Author</text>
-  <text x="105" y="220" text-anchor="middle" fill="#334155" font-size="12">writes the skills</text>
+  <rect width="1500" height="880" fill="#ffffff"/>
 
-  <!-- Repository -->
-  <rect x="250" y="60" width="330" height="300" rx="12" fill="#eff6ff" stroke="#1d4ed8"/>
-  <text x="415" y="88" text-anchor="middle" font-weight="700" fill="#1e3a8a">GitHub repository jbwittner/ai-toolbox</text>
+  <!-- Title -->
+  <text x="750" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">ai-toolbox plugin: context view</text>
+  <text x="750" y="86" text-anchor="middle" fill="#475569">Who writes the skills, where they live, and which platforms load them</text>
 
-  <rect x="275" y="105" width="280" height="50" rx="8" fill="#ffffff" stroke="#1d4ed8"/>
-  <text x="415" y="127" text-anchor="middle" fill="#0f172a">.claude-plugin/ · .github/plugin/</text>
-  <text x="415" y="145" text-anchor="middle" fill="#334155" font-size="12">plugin + marketplace manifests (identical)</text>
+  <!-- 1. Connectors -->
+  <line x1="340" y1="410" x2="498" y2="410" stroke="#475569" stroke-width="2" marker-end="url(#context-arrow)"/>
+  <line x1="1020" y1="230" x2="1178" y2="230" stroke="#475569" stroke-width="2" marker-end="url(#context-arrow)"/>
+  <line x1="1020" y1="450" x2="1178" y2="450" stroke="#475569" stroke-width="2" marker-end="url(#context-arrow)"/>
+  <line x1="1020" y1="670" x2="1178" y2="670" stroke="#475569" stroke-width="2" marker-end="url(#context-arrow)"/>
 
-  <rect x="275" y="170" width="280" height="50" rx="8" fill="#ffffff" stroke="#1d4ed8"/>
-  <text x="415" y="192" text-anchor="middle" fill="#0f172a">skills/jbw-*/</text>
-  <text x="415" y="210" text-anchor="middle" fill="#334155" font-size="12">SKILL.md + tests/ + resources</text>
+  <!-- 2. Cards: author (input) -->
+  <rect x="60" y="350" width="280" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="200" y="400" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Author</text>
+  <text x="200" y="432" text-anchor="middle" fill="#1e3a8a">writes and reviews skills</text>
 
-  <rect x="275" y="235" width="280" height="50" rx="8" fill="#ffffff" stroke="#1d4ed8"/>
-  <text x="415" y="257" text-anchor="middle" fill="#0f172a">jbw-skill-forge</text>
-  <text x="415" y="275" text-anchor="middle" fill="#334155" font-size="12">rules, template, validator</text>
+  <!-- 2. Cards: repository (central box) -->
+  <rect x="500" y="130" width="520" height="580" rx="16" fill="#e0e7ff" stroke="#4338ca" stroke-width="3"/>
+  <text x="760" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#312e81">GitHub repository</text>
+  <text x="760" y="202" text-anchor="middle" fill="#312e81">jbwittner/ai-toolbox</text>
 
-  <rect x="275" y="300" width="280" height="45" rx="8" fill="#ffffff" stroke="#1d4ed8"/>
-  <text x="415" y="321" text-anchor="middle" fill="#0f172a">CI GitHub Actions</text>
-  <text x="415" y="337" text-anchor="middle" fill="#334155" font-size="12">validate-skills.yml (--strict)</text>
+  <rect x="530" y="230" width="460" height="96" rx="10" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <text x="760" y="268" text-anchor="middle" font-weight="700" fill="#312e81">.claude-plugin/ and .github/plugin/</text>
+  <text x="760" y="300" text-anchor="middle" fill="#334155">plugin and marketplace manifests (identical)</text>
 
-  <!-- Platforms -->
-  <rect x="660" y="80" width="190" height="60" rx="10" fill="#fff7ed" stroke="#c2410c"/>
-  <text x="755" y="106" text-anchor="middle" font-weight="600" fill="#7c2d12">Claude Code</text>
-  <text x="755" y="125" text-anchor="middle" fill="#7c2d12" font-size="12">/plugin install</text>
+  <rect x="530" y="342" width="460" height="96" rx="10" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <text x="760" y="380" text-anchor="middle" font-weight="700" fill="#312e81">skills/jbw-*/</text>
+  <text x="760" y="412" text-anchor="middle" fill="#334155">SKILL.md, tests/, references/, scripts/</text>
 
-  <rect x="660" y="180" width="190" height="60" rx="10" fill="#f0fdf4" stroke="#15803d"/>
-  <text x="755" y="206" text-anchor="middle" font-weight="600" fill="#14532d">GitHub Copilot</text>
-  <text x="755" y="225" text-anchor="middle" fill="#14532d" font-size="12">CLI · VS Code</text>
+  <rect x="530" y="454" width="460" height="96" rx="10" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <text x="760" y="492" text-anchor="middle" font-weight="700" fill="#312e81">jbw-skill-forge</text>
+  <text x="760" y="524" text-anchor="middle" fill="#334155">rules, template, validator</text>
 
-  <rect x="660" y="280" width="190" height="60" rx="10" fill="#faf5ff" stroke="#7e22ce"/>
-  <text x="755" y="306" text-anchor="middle" font-weight="600" fill="#581c87">Hermes Agent</text>
-  <text x="755" y="325" text-anchor="middle" fill="#581c87" font-size="12">~/.hermes/skills/</text>
+  <rect x="530" y="566" width="460" height="96" rx="10" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <text x="760" y="604" text-anchor="middle" font-weight="700" fill="#312e81">CI: validate-skills.yml</text>
+  <text x="760" y="636" text-anchor="middle" fill="#334155">strict validation on every pull request</text>
 
-  <!-- Arrows -->
-  <line x1="180" y1="205" x2="248" y2="205" stroke="#475569" stroke-width="1.5" marker-end="url(#fleche)"/>
-  <line x1="580" y1="160" x2="658" y2="112" stroke="#475569" stroke-width="1.5" marker-end="url(#fleche)"/>
-  <line x1="580" y1="210" x2="658" y2="210" stroke="#475569" stroke-width="1.5" marker-end="url(#fleche)"/>
-  <line x1="580" y1="260" x2="658" y2="308" stroke="#475569" stroke-width="1.5" marker-end="url(#fleche)"/>
-  <text x="620" y="400" text-anchor="middle" fill="#475569" font-size="12">All three platforms read the same SKILL.md format (agentskills.io).</text>
+  <!-- 2. Cards: platforms (outputs) -->
+  <rect x="1180" y="170" width="280" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="1320" y="220" text-anchor="middle" font-size="20" font-weight="700" fill="#14532d">Claude Code</text>
+  <text x="1320" y="252" text-anchor="middle" fill="#14532d">/plugin install</text>
+
+  <rect x="1180" y="390" width="280" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="1320" y="440" text-anchor="middle" font-size="20" font-weight="700" fill="#14532d">GitHub Copilot</text>
+  <text x="1320" y="472" text-anchor="middle" fill="#14532d">CLI and VS Code</text>
+
+  <rect x="1180" y="610" width="280" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="1320" y="660" text-anchor="middle" font-size="20" font-weight="700" fill="#14532d">Hermes Agent</text>
+  <text x="1320" y="692" text-anchor="middle" fill="#14532d">~/.hermes/skills/</text>
+
+  <!-- 3. Connector labels -->
+  <text x="419" y="392" text-anchor="middle" fill="#0f172a">pull requests</text>
+
+  <!-- Legend and scope note -->
+  <text x="60" y="790" fill="#475569">Blue: author (input). Indigo: repository. Green: platforms that load the plugin.</text>
+  <text x="60" y="826" fill="#475569">All three platforms read the same SKILL.md format (agentskills.io).</text>
 </svg>
