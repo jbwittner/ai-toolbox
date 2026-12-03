@@ -53,13 +53,16 @@ Naming convention: `jbw-<domain>-<verb>[-<object>]`, with domain and verb taken 
 |---|---|---|---|
 | `arch` | [`jbw-arch-generate-diagrams`](skills/jbw-arch-generate-diagrams/SKILL.md) | Generates SVG architecture diagrams of a component from code evidence only, in the project's language: context, functional flow, software architecture, infrastructure, sequence. | "Draw the context diagram of this service", "Make an infrastructure diagram from our Helm charts", "Regenerate the diagrams in docs/". |
 | `git` | [`jbw-git-apply-conventions`](skills/jbw-git-apply-conventions/SKILL.md) | Handles Git during development: branch, `label(TICKET): message` or `label: message` messages, small checked commits, push only on request, force push only after explicit confirmation, PR on request. | "Create the branch for ticket SHOP-482", "Commit and push as you go", "Open the PR". |
+| `infra` | [`jbw-infra-check-gitops`](skills/jbw-infra-check-gitops/SKILL.md) | Checks a GitOps change before merge: script for plain secrets, missing paths, unpinned images and charts, broken kustomizations, plus the repository's own conventions. Report only. | "Check my GitOps branch before I merge", "Did I forget anything for the new app?". |
+| `infra` | [`jbw-infra-diagnose-argocd`](skills/jbw-infra-diagnose-argocd/SKILL.md) | Diagnoses an ArgoCD app out of sync, degraded or with failing pods, with read-only commands, and proposes the fix in Git without applying it. | "ArgoCD shows X OutOfSync", "The pod is in CrashLoopBackOff since the merge". |
+| `infra` | [`jbw-infra-generate-app`](skills/jbw-infra-generate-app/SKILL.md) | Generates a new application in an ArgoCD GitOps repository from the closest existing one (workload, route, secrets by key name, database, backups, inventory, docs), then checks it. | "Deploy Uptime Kuma on the worker cluster", "Add an app with its own Postgres". |
 | `skill` | [`jbw-skill-forge`](skills/jbw-skill-forge/SKILL.md) | Meta-skill: forges the jbw- skills of this repository (naming, writing, tests, strict validation, dependency diagram); review requests get a report only. | "Create a new jbw-... skill", "Check this skill before commit", "My description does not trigger". |
 
 ## Skill dependencies
 
 ![Skill dependencies](docs/diagrams/skill-dependencies.svg)
 
-An arrow from A to B means: "skill A cites or relies on skill B". The diagram is generated from the `metadata.depends-on` field of each `SKILL.md`; do not edit it by hand:
+An arrow from A to B means: "skill A follows skill B during its steps" (a pointer in "When not to use" does not count). The diagram is generated from the `metadata.depends-on` field of each `SKILL.md`; do not edit it by hand:
 
 ```bash
 node skills/jbw-skill-forge/scripts/skill_dependencies.mjs --write

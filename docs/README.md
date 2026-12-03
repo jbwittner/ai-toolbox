@@ -21,7 +21,7 @@ Who produces what, and which platforms consume the plugin.
 
 ### Skill dependencies
 
-Which skill cites or relies on which, generated from `metadata.depends-on` by `skills/jbw-skill-forge/scripts/skill_dependencies.mjs`.
+Which skill follows which during its steps, generated from `metadata.depends-on` by `skills/jbw-skill-forge/scripts/skill_dependencies.mjs`.
 
 ![Skill dependencies](diagrams/skill-dependencies.svg)
 
