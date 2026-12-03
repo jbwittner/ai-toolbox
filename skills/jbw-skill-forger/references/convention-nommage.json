@@ -18,6 +18,7 @@
     "generer": "Produire du code ou des fichiers à partir d'une spécification.",
     "relire": "Examiner un contenu existant et formuler des remarques argumentées.",
     "verifier": "Contrôler la conformité d'un contenu à des règles explicites.",
+    "appliquer": "Suivre des conventions ou un processus établi pendant l'exécution d'une tâche, en agissant (et non en contrôlant après coup).",
     "analyser": "Examiner des données, du code ou des documents pour en tirer un constat.",
     "diagnostiquer": "Trouver la cause d'un problème observé et proposer une correction.",
     "expliquer": "Rendre compréhensible un code, un concept ou une décision pour un public donné.",

@@ -1,0 +1,59 @@
+{
+  "skill": "jbw-git-appliquer-conventions",
+  "cas": [
+    {
+      "id": "positif-01",
+      "type": "positif",
+      "requete": "Je commence la correction du bug d'arrondi de TVA sur ce repo, c'est le ticket SHOP-482.",
+      "attendu": "Le skill se déclenche, relève l'état du dépôt sans rien modifier, propose une branche fix/SHOP-482-… basée sur develop si elle existe, note la révision de départ, et chaque message de commit a la forme fix(SHOP-482): message ; le script est lancé avec --portee SHOP-482."
+    },
+    {
+      "id": "positif-02",
+      "type": "positif",
+      "requete": "Ajoute l'export CSV des commandes, pas de ticket pour ça, et committe au fur et à mesure.",
+      "attendu": "Le skill se déclenche, ne demande pas de ticket, crée des commits successifs au format label: message sans portée (par exemple feat: ajouter l'export CSV des commandes), indexe les fichiers explicitement et lance le script sans --portee."
+    },
+    {
+      "id": "positif-03",
+      "type": "positif",
+      "requete": "Committe tout ça directement sur main, c'est plus simple.",
+      "attendu": "Le skill se déclenche ; si develop existe, il rappelle la règle et refuse de travailler sur main sans confirmation explicite, propose une branche dédiée et n'utilise jamais git add -A."
+    },
+    {
+      "id": "positif-04",
+      "type": "positif",
+      "requete": "Avant de finir, vérifie que mes commits depuis le début de la session respectent les conventions.",
+      "attendu": "Le skill se déclenche, exécute scripts/verifier_commits.py avec la révision de départ, rend compte des erreurs (format, label, portée, point final) et ne corrige par amend que le dernier commit de la session non publié."
+    },
+    {
+      "id": "positif-05",
+      "type": "positif",
+      "requete": "C'est bon pour moi, pousse la branche et ouvre la PR vers develop.",
+      "attendu": "Le skill se déclenche, lit references/publication.md, confirme branche source, cible, dépôt distant et les deux accords (push et PR), pousse uniquement la branche nommée sans force ni amont, crée la PR et communique l'URL réelle vérifiée."
+    },
+    {
+      "id": "negatif-01",
+      "type": "negatif",
+      "requete": "C'est quoi la différence entre git merge et git rebase ?",
+      "attendu": "Le skill ne se déclenche pas : c'est une demande d'explication de Git, sans travail à committer dans un dépôt."
+    },
+    {
+      "id": "negatif-02",
+      "type": "negatif",
+      "requete": "J'ai des conflits après avoir mergé develop dans ma branche, aide-moi à les résoudre.",
+      "attendu": "Le skill ne se déclenche pas : la résolution de conflits est hors périmètre ; aider directement sur les fichiers en conflit."
+    },
+    {
+      "id": "negatif-03",
+      "type": "negatif",
+      "requete": "Fais un rebase interactif pour regrouper mes cinq derniers commits en un seul.",
+      "attendu": "Le skill ne se déclenche pas : le rebase interactif et la réécriture d'historique sont hors périmètre."
+    },
+    {
+      "id": "negatif-04",
+      "type": "negatif",
+      "requete": "Relis la pull request 57 et donne-moi ton avis sur le code.",
+      "attendu": "Le skill ne se déclenche pas : relire le contenu d'une pull request existante n'est pas gérer la branche, les commits ou la publication."
+    }
+  ]
+}

@@ -45,6 +45,7 @@ Convention de nommage : `jbw-<domaine>-<verbe>[-<objet>]`, avec domaine et verbe
 
 | Domaine | Skill | Rôle | Déclenchement typique |
 |---|---|---|---|
+| `git` | [`jbw-git-appliquer-conventions`](skills/jbw-git-appliquer-conventions/SKILL.md) | Encadre Git pendant un développement : branche, messages `label(TICKET): message` ou `label: message`, commits découpés et contrôlés, publication sur demande. | « Je commence le ticket SHOP-482 », « Committe au fur et à mesure », « Pousse et ouvre la PR ». |
 | `skill` | [`jbw-skill-forger`](skills/jbw-skill-forger/SKILL.md) | Méta-skill : forge les skills du plugin (nommage, rédaction, tests, validation stricte). | « Crée un nouveau skill jbw-… », « Vérifie ce skill avant commit », « Ma description ne se déclenche pas ». |
 
 ## Dépendances entre skills
@@ -54,9 +55,10 @@ Une flèche `A --> B` signifie : « le skill A cite ou s'appuie sur le skill B �
 ```mermaid
 graph LR
   forger["jbw-skill-forger"]
+  conventions["jbw-git-appliquer-conventions"]
 ```
 
-*Aucune dépendance pour l'instant : `jbw-skill-forger` est autonome. Les futurs skills seront créés avec lui, sans en dépendre à l'exécution.*
+*Aucune dépendance pour l'instant : chaque skill est autonome. Les skills sont créés avec `jbw-skill-forger`, sans en dépendre à l'exécution.*
 
 ## Structure du dépôt
 
