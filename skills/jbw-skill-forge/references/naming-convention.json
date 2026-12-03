@@ -1,0 +1,32 @@
+{
+  "format": "<prefix><domain>-<verb>[-<object>]",
+  "prefix": "jbw-",
+  "domains": {
+    "skill": "The plugin skills themselves: creation, review, validation.",
+    "git": "Git history and collaboration: commits, branches, pull requests, releases.",
+    "code": "Source code and tests: writing, refactoring, technical review, debugging, test strategy and test writing.",
+    "arch": "Software architecture: decomposition, technical choices, diagrams, architecture decisions.",
+    "data": "Data: SQL, schemas, data migrations, dataset analysis.",
+    "infra": "Infrastructure and delivery: CI/CD, deployment, containers, environment configuration.",
+    "security": "Security: security review, vulnerable dependencies, secrets, hardening.",
+    "doc": "Technical or functional documentation: guides, ADRs, READMEs, specifications.",
+    "project": "Project management: scoping, breakdown, planning, tracking, meetings and minutes."
+  },
+  "verbs": {
+    "forge": "Create, revise and validate a tooled artifact end to end (template, rules, checks).",
+    "write": "Produce a structured text from given inputs.",
+    "generate": "Produce code or files from a specification.",
+    "review": "Examine existing content and give reasoned feedback.",
+    "check": "Verify that content complies with explicit rules.",
+    "apply": "Follow established conventions or a process while doing a task, by acting (not by checking afterwards).",
+    "analyze": "Examine data, code or documents to draw a conclusion.",
+    "diagnose": "Find the cause of an observed problem and propose a fix.",
+    "explain": "Make code, a concept or a decision understandable for a given audience.",
+    "summarize": "Condense long content into key points.",
+    "translate": "Move from one language or format to another without losing meaning.",
+    "refactor": "Restructure content without changing its behavior or meaning.",
+    "migrate": "Move from one version, tool or platform to another.",
+    "plan": "Break a goal down into ordered steps.",
+    "estimate": "Quantify effort, cost or time, with its assumptions."
+  }
+}

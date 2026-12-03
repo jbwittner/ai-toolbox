@@ -1,4 +1,4 @@
-# Normalisation : fins de ligne LF dans le dépôt, quel que soit l'OS.
+# Normalization: LF line endings in the repository, whatever the OS.
 * text=auto eol=lf
 
 *.md    text diff=markdown

@@ -1,26 +1,26 @@
-# Documentation du dépôt ai-toolbox
+# ai-toolbox repository documentation
 
-Documentation transverse du dépôt. Les règles opérationnelles (à suivre par les humains comme par les agents) sont dans [AGENTS.md](../AGENTS.md) ; la façon de rédiger un skill est décrite par le skill [`jbw-skill-forger`](../skills/jbw-skill-forger/SKILL.md).
+Cross-cutting documentation for the repository. Operational rules (for humans and agents) are in [AGENTS.md](../AGENTS.md); how to write a skill is described by the [`jbw-skill-forge`](../skills/jbw-skill-forge/SKILL.md) skill.
 
-## Sommaire
+## Contents
 
-| Document | Contenu |
+| Document | Content |
 |---|---|
-| [transverse/donnees.md](transverse/donnees.md) | Données manipulées : front matter `SKILL.md`, `cas-de-test.json`, manifestes, convention de nommage. |
-| [transverse/interfaces.md](transverse/interfaces.md) | Interfaces : validateur en ligne de commande, consommation par chaque plateforme, CI. |
-| [transverse/liens.md](transverse/liens.md) | Liens de référence externes (normes, documentations des plateformes). |
-| [transverse/technique.md](transverse/technique.md) | Choix techniques et contraintes (Node sans dépendance, encodage, versionnement). |
+| [reference/data.md](reference/data.md) | Data handled: `SKILL.md` front matter, `test-cases.json`, manifests, naming convention. |
+| [reference/interfaces.md](reference/interfaces.md) | Interfaces: command-line validator, use by each platform, CI. |
+| [reference/links.md](reference/links.md) | External reference links (specs, platform docs). |
+| [reference/technical.md](reference/technical.md) | Technical choices and constraints (Node with no dependencies, encoding, versioning). |
 
-## Schémas
+## Diagrams
 
-### Contexte
+### Context
 
-Qui produit quoi, et quelles plateformes consomment le plugin.
+Who produces what, and which platforms consume the plugin.
 
-![Schéma de contexte](schemas/contexte.svg)
+![Context diagram](diagrams/context.svg)
 
-### Flux fonctionnel : cycle de vie d'un skill
+### Functional flow: skill lifecycle
 
-De l'idée à la publication, en passant par la validation stricte et la CI.
+From idea to release, through strict validation and CI.
 
-![Flux fonctionnel](schemas/flux-fonctionnel.svg)
+![Functional flow](diagrams/functional-flow.svg)

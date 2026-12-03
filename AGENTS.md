@@ -1,57 +1,57 @@
-# AGENTS.md : règles du dépôt `ai-toolbox`
+# AGENTS.md: rules for the `ai-toolbox` repository
 
-## Portée
+## Scope
 
-- Ce dépôt est un **marketplace de plugin** contenant **un seul plugin** : `ai-toolbox`.
-- Ce n'est pas une application : pas de manifeste de paquet, pas de build, pas de lanceur de tests global.
-- Les skills vivent directement dans `skills/<nom-du-skill>/SKILL.md` ; nom au format `jbw-<domaine>-<verbe>[-<objet>]`.
-- Plateformes cibles : Claude Code, GitHub Copilot (CLI et VS Code) et Hermes Agent.
+- This repository is a **plugin marketplace** with **a single plugin**: `ai-toolbox`.
+- It is not an application: no package manifest, no build, no global test runner.
+- Skills live directly in `skills/<skill-name>/SKILL.md`; names use the `jbw-<domain>-<verb>[-<object>]` format.
+- Target platforms: Claude Code, GitHub Copilot (CLI and VS Code) and Hermes Agent.
 
-## Arborescence d'un skill
+## Skill layout
 
 ```
-skills/jbw-<domaine>-<verbe>[-<objet>]/
-  SKILL.md                 # obligatoire
-  tests/cas-de-test.json   # obligatoire
-  references/              # facultatif : documentation chargée à la demande
-  modeles/                 # facultatif : gabarits
-  scripts/                 # facultatif : scripts exécutables
+skills/jbw-<domain>-<verb>[-<object>]/
+  SKILL.md                 # required
+  tests/test-cases.json    # required
+  references/              # optional: docs loaded on demand
+  templates/               # optional: templates
+  scripts/                 # optional: executable scripts
 ```
 
-## Synchronisation obligatoire
+## Required synchronization
 
-- Garder **identiques** `.claude-plugin/plugin.json` et `.github/plugin/plugin.json`.
-- Garder **identiques** `.claude-plugin/marketplace.json` et `.github/plugin/marketplace.json`.
-- Le nom, la version et la description doivent concorder entre `plugin.json`, `marketplace.json` (`metadata` et entrée `plugins[]`).
-- Ajouter, renommer ou supprimer un skill ⇒ mettre à jour le **tableau des skills** du `README.md`.
-- Toute modification de références entre skills (un skill qui en cite un autre) ⇒ mettre à jour le diagramme **« Dépendances entre skills »** du `README.md`.
+- Keep `.claude-plugin/plugin.json` and `.github/plugin/plugin.json` **identical**.
+- Keep `.claude-plugin/marketplace.json` and `.github/plugin/marketplace.json` **identical**.
+- Name, version and description must match across `plugin.json` and `marketplace.json` (`metadata` and the `plugins[]` entry).
+- Adding, renaming or removing a skill ⇒ update the **skills table** in `README.md`.
+- Any change to references between skills (a skill that cites another one) ⇒ update the **"Skill dependencies"** diagram in `README.md`.
 
-## Règles de rédaction des skills
+## Skill writing rules
 
-Les règles complètes sont dans `skills/jbw-skill-forger/SKILL.md` ; le gabarit est `skills/jbw-skill-forger/modeles/modele-SKILL.md` et la checklist `skills/jbw-skill-forger/references/liste-de-controle.md`. En résumé :
+The full rules are in `skills/jbw-skill-forge/SKILL.md`; the template is `skills/jbw-skill-forge/templates/SKILL-template.md` and the checklist is `skills/jbw-skill-forge/references/checklist.md`. In short:
 
-- `name` = nom du dossier, au format `jbw-<domaine>-<verbe>[-<objet>]` : domaine et verbe pris dans `skills/jbw-skill-forger/references/convention-nommage.json` (liste fermée, appliquée par le validateur), objet facultatif. Ajouter un domaine ou un verbe = modifier ce fichier et le signaler dans la pull request.
-- Tout en français, sauf clés YAML imposées, noms de commandes, noms de produits et nom de fichier `SKILL.md`.
-- Aucun tiret cadratin (U+2014) dans aucun fichier du dépôt : utiliser « : », « , », des parenthèses ou un tiret simple (contrôlé par le validateur pour les skills, et par la CI pour tout le dépôt).
-- Front matter limité aux clés standard (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) ; toute clé non standard va **sous `metadata`**.
-- `description` : dit **ce que fait** le skill **et** donne des **situations de déclenchement concrètes** (« À utiliser quand… »).
-- Pas de noms d'outils propres à une plateforme dans les étapes obligatoires : décrire l'action (« lire le fichier », « exécuter la commande »), pas l'outil.
-- Chemins cités dans un skill : **relatifs à la racine du skill** (`references/…`, `scripts/…`).
-- `tests/cas-de-test.json` : cas **positifs** (le skill doit se déclencher) et **négatifs** (il ne doit pas) réalistes.
+- `name` = folder name, in the `jbw-<domain>-<verb>[-<object>]` format: domain and verb taken from `skills/jbw-skill-forge/references/naming-convention.json` (closed list, enforced by the validator), object optional. Adding a domain or a verb = edit this file and mention it in the pull request.
+- Everything in English, in plain technical English (short sentences, common words). Commit messages too.
+- No em dash (U+2014) in any repository file: use ":", ",", parentheses or a plain hyphen (checked by the validator for skills, and by CI for the whole repository).
+- Front matter limited to standard keys (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`); any non-standard key goes **under `metadata`**.
+- `description`: says **what the skill does** **and** gives **concrete trigger situations** ("Use when...").
+- No platform-specific tool names in mandatory steps: describe the action ("read the file", "run the command"), not the tool.
+- Paths cited in a skill: **relative to the skill root** (`references/...`, `scripts/...`).
+- `tests/test-cases.json`: realistic **positive** cases (the skill must trigger) and **negative** cases (it must not).
 
 ## Validation
 
-Pour chaque skill neuf ou modifié, depuis la racine du dépôt :
+For each new or changed skill, from the repository root:
 
 ```bash
-node skills/jbw-skill-forger/scripts/verifier_skill.mjs skills/<nom-du-skill> --strict
+node skills/jbw-skill-forge/scripts/validate_skill.mjs skills/<skill-name> --strict
 ```
 
-Puis dérouler la checklist manuelle (`skills/jbw-skill-forger/references/liste-de-controle.md`).
-La CI (`.github/workflows/verifier-skills.yml`) relance le validateur en `--strict` sur tous les skills, contrôle la synchronisation des manifestes et rejette tout tiret cadratin (U+2014).
+Then go through the manual checklist (`skills/jbw-skill-forge/references/checklist.md`).
+CI (`.github/workflows/validate-skills.yml`) runs the validator in `--strict` mode on every skill, checks manifest synchronization and rejects any em dash (U+2014).
 
-## Versionnement
+## Versioning
 
-- Version initiale : `0.1.0`, en SemVer.
-- Nouveau skill ou changement visible de comportement ⇒ incrément mineur ; correction ⇒ incrément correctif.
-- Changer la version dans les **quatre** manifestes à la fois.
+- Initial version: `0.1.0`, SemVer.
+- New skill or visible behavior change ⇒ minor bump; fix ⇒ patch bump.
+- Change the version in all **four** manifests at once.

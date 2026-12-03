@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">
-  <title>Flux fonctionnel : cycle de vie d'un skill</title>
+  <title>Functional flow: skill lifecycle</title>
   <defs>
     <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
@@ -7,45 +7,45 @@
   </defs>
   <rect width="900" height="330" fill="#ffffff"/>
 
-  <!-- Ligne 1 -->
+  <!-- Row 1 -->
   <rect x="20" y="40" width="150" height="70" rx="10" fill="#f1f5f9" stroke="#475569"/>
-  <text x="95" y="68" text-anchor="middle" font-weight="600" fill="#0f172a">1. Cadrer</text>
-  <text x="95" y="88" text-anchor="middle" fill="#334155" font-size="11">besoin, déclencheurs</text>
+  <text x="95" y="68" text-anchor="middle" font-weight="600" fill="#0f172a">1. Scope</text>
+  <text x="95" y="88" text-anchor="middle" fill="#334155" font-size="11">need, triggers</text>
 
   <rect x="200" y="40" width="150" height="70" rx="10" fill="#f1f5f9" stroke="#475569"/>
-  <text x="275" y="68" text-anchor="middle" font-weight="600" fill="#0f172a">2. Rédiger</text>
-  <text x="275" y="88" text-anchor="middle" fill="#334155" font-size="11">depuis modele-SKILL.md</text>
+  <text x="275" y="68" text-anchor="middle" font-weight="600" fill="#0f172a">2. Write</text>
+  <text x="275" y="88" text-anchor="middle" fill="#334155" font-size="11">from SKILL-template.md</text>
 
   <rect x="380" y="40" width="150" height="70" rx="10" fill="#f1f5f9" stroke="#475569"/>
-  <text x="455" y="68" text-anchor="middle" font-weight="600" fill="#0f172a">3. Tester</text>
-  <text x="455" y="88" text-anchor="middle" fill="#334155" font-size="11">cas-de-test.json ±</text>
+  <text x="455" y="68" text-anchor="middle" font-weight="600" fill="#0f172a">3. Test</text>
+  <text x="455" y="88" text-anchor="middle" fill="#334155" font-size="11">test-cases.json ±</text>
 
   <rect x="560" y="40" width="150" height="70" rx="10" fill="#eff6ff" stroke="#1d4ed8"/>
-  <text x="635" y="68" text-anchor="middle" font-weight="600" fill="#1e3a8a">4. Valider</text>
-  <text x="635" y="88" text-anchor="middle" fill="#1e3a8a" font-size="11">verifier_skill.mjs --strict</text>
+  <text x="635" y="68" text-anchor="middle" font-weight="600" fill="#1e3a8a">4. Validate</text>
+  <text x="635" y="88" text-anchor="middle" fill="#1e3a8a" font-size="11">validate_skill.mjs --strict</text>
 
   <rect x="740" y="40" width="140" height="70" rx="10" fill="#f1f5f9" stroke="#475569"/>
   <text x="810" y="68" text-anchor="middle" font-weight="600" fill="#0f172a">5. Checklist</text>
-  <text x="810" y="88" text-anchor="middle" fill="#334155" font-size="11">revue manuelle</text>
+  <text x="810" y="88" text-anchor="middle" fill="#334155" font-size="11">manual review</text>
 
-  <!-- Ligne 2 -->
+  <!-- Row 2 -->
   <rect x="740" y="200" width="140" height="70" rx="10" fill="#f1f5f9" stroke="#475569"/>
   <text x="810" y="228" text-anchor="middle" font-weight="600" fill="#0f172a">6. README</text>
-  <text x="810" y="248" text-anchor="middle" fill="#334155" font-size="11">tableau + mermaid</text>
+  <text x="810" y="248" text-anchor="middle" fill="#334155" font-size="11">table + mermaid</text>
 
   <rect x="540" y="200" width="170" height="70" rx="10" fill="#f1f5f9" stroke="#475569"/>
-  <text x="625" y="228" text-anchor="middle" font-weight="600" fill="#0f172a">7. Manifestes</text>
-  <text x="625" y="248" text-anchor="middle" fill="#334155" font-size="11">version × 4 fichiers</text>
+  <text x="625" y="228" text-anchor="middle" font-weight="600" fill="#0f172a">7. Manifests</text>
+  <text x="625" y="248" text-anchor="middle" fill="#334155" font-size="11">version × 4 files</text>
 
   <rect x="340" y="200" width="170" height="70" rx="10" fill="#eff6ff" stroke="#1d4ed8"/>
   <text x="425" y="228" text-anchor="middle" font-weight="600" fill="#1e3a8a">8. Pull request</text>
-  <text x="425" y="248" text-anchor="middle" fill="#1e3a8a" font-size="11">CI verifier-skills.yml</text>
+  <text x="425" y="248" text-anchor="middle" fill="#1e3a8a" font-size="11">CI validate-skills.yml</text>
 
   <rect x="120" y="200" width="190" height="70" rx="10" fill="#f0fdf4" stroke="#15803d"/>
-  <text x="215" y="228" text-anchor="middle" font-weight="600" fill="#14532d">9. Publication</text>
-  <text x="215" y="248" text-anchor="middle" fill="#14532d" font-size="11">fusion sur main → plateformes</text>
+  <text x="215" y="228" text-anchor="middle" font-weight="600" fill="#14532d">9. Release</text>
+  <text x="215" y="248" text-anchor="middle" fill="#14532d" font-size="11">merge to main → platforms</text>
 
-  <!-- Flèches -->
+  <!-- Arrows -->
   <line x1="170" y1="75" x2="198" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#fleche)"/>
   <line x1="350" y1="75" x2="378" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#fleche)"/>
   <line x1="530" y1="75" x2="558" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#fleche)"/>
@@ -55,9 +55,9 @@
   <line x1="540" y1="235" x2="512" y2="235" stroke="#475569" stroke-width="1.5" marker-end="url(#fleche)"/>
   <line x1="340" y1="235" x2="312" y2="235" stroke="#475569" stroke-width="1.5" marker-end="url(#fleche)"/>
 
-  <!-- Boucle d'échec -->
+  <!-- Failure loop -->
   <path d="M635,110 C635,160 300,160 285,112" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#fleche)"/>
-  <text x="460" y="170" text-anchor="middle" fill="#b91c1c" font-size="11">échec : corriger puis revalider</text>
+  <text x="460" y="170" text-anchor="middle" fill="#b91c1c" font-size="11">failure: fix, then validate again</text>
 
-  <text x="450" y="310" text-anchor="middle" fill="#475569" font-size="12">Étapes 1 à 7 guidées par le skill jbw-skill-forger ; étape 8 automatisée par la CI.</text>
+  <text x="450" y="310" text-anchor="middle" fill="#475569" font-size="12">Steps 1 to 7 guided by the jbw-skill-forge skill; step 8 automated by CI.</text>
 </svg>

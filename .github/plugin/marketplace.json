@@ -1,8 +1,8 @@
 {
   "name": "ai-toolbox",
   "metadata": {
-    "description": "Boîte à outils de skills IA rédigés en français, au format SKILL.md portable (agentskills.io), compatible Claude Code, GitHub Copilot et Hermes Agent.",
-    "version": "0.2.0"
+    "description": "Toolbox of AI skills written in English, in the portable SKILL.md format (agentskills.io), compatible with Claude Code, GitHub Copilot and Hermes Agent.",
+    "version": "0.3.0"
   },
   "owner": {
     "name": "jbwittner"
@@ -11,8 +11,8 @@
     {
       "name": "ai-toolbox",
       "source": "./",
-      "description": "Boîte à outils de skills IA rédigés en français, au format SKILL.md portable (agentskills.io), compatible Claude Code, GitHub Copilot et Hermes Agent.",
-      "version": "0.2.0"
+      "description": "Toolbox of AI skills written in English, in the portable SKILL.md format (agentskills.io), compatible with Claude Code, GitHub Copilot and Hermes Agent.",
+      "version": "0.3.0"
     }
   ]
 }
