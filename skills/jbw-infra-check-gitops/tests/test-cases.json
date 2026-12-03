@@ -1,0 +1,41 @@
+{
+  "skill": "jbw-infra-check-gitops",
+  "cases": [
+    {
+      "id": "positive-01",
+      "type": "positive",
+      "query": "Check my GitOps branch before I merge it.",
+      "expected": "The skill triggers, reads the repository's conventions, runs scripts/check_gitops.py on the range from the merge base, reviews the change against the documented rules, and reports errors, warnings, convention gaps and observed patterns without changing files."
+    },
+    {
+      "id": "positive-02",
+      "type": "positive",
+      "query": "I just added n8n to the worker cluster in the homelab repo, did I forget anything?",
+      "expected": "The skill triggers, compares the new application with the repository's documented steps (inventory row, relay for the other cluster, secrets through the repository's mechanism, backups, monitoring) and lists what is missing with the source of each rule."
+    },
+    {
+      "id": "positive-03",
+      "type": "positive",
+      "query": "Is there any plain secret or broken path anywhere in the GitOps repo? Ignore the archive folder.",
+      "expected": "The skill triggers, runs the script on every tracked YAML file with --exclude archive/, and reports plain Secrets by file, name and keys only, never their values."
+    },
+    {
+      "id": "negative-01",
+      "type": "negative",
+      "query": "Deploy a new Uptime Kuma app on the worker cluster.",
+      "expected": "The skill does not trigger: creating an application belongs to jbw-infra-generate-app, which runs this check at the end."
+    },
+    {
+      "id": "negative-02",
+      "type": "negative",
+      "query": "ArgoCD shows filon OutOfSync and the pod is in CrashLoopBackOff, why?",
+      "expected": "The skill does not trigger: a live problem on the cluster belongs to jbw-infra-diagnose-argocd."
+    },
+    {
+      "id": "negative-03",
+      "type": "negative",
+      "query": "Review the Java code of the bankwiz pull request.",
+      "expected": "The skill does not trigger: this is application code review, not a GitOps manifest check."
+    }
+  ]
+}
