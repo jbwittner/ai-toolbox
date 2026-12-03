@@ -4,32 +4,32 @@
     {
       "id": "positive-01",
       "type": "positive",
-      "query": "I'm starting the fix for the VAT rounding bug on this repo, it's ticket SHOP-482.",
-      "expected": "The skill triggers, reads the repository state without changing anything, proposes a fix/SHOP-482-... branch based on develop if it exists, records the start revision, and every commit message looks like fix(SHOP-482): message; the script runs with --scope SHOP-482."
+      "query": "I'm starting the fix for the VAT rounding bug on this repo, it's ticket SHOP-482. Create the branch.",
+      "expected": "The skill triggers, reads the repository state without changing anything, proposes a fix/SHOP-482-... branch based on develop if it exists, records the start revision, and every commit message looks like fix(SHOP-482): message; nothing is pushed unless the user asks."
     },
     {
       "id": "positive-02",
       "type": "positive",
       "query": "Add the CSV export for orders, no ticket for this one, commit and push as you go.",
-      "expected": "The skill triggers, does not ask for a ticket, creates successive commits as label: message without a scope, stages files explicitly, runs the script without --scope, then pushes the working branch with a normal push without asking for confirmation."
+      "expected": "The skill triggers, does not ask for a ticket, creates successive commits as label: message without a scope, stages files explicitly, runs the script without --scope, and pushes the working branch with a normal push because the user asked for it."
     },
     {
       "id": "positive-03",
       "type": "positive",
-      "query": "Just commit all of that straight to main, it's simpler.",
-      "expected": "The skill triggers; if develop exists, it reminds the rule and refuses to work on main without explicit confirmation, proposes a dedicated branch and never uses git add -A."
+      "query": "Commit all of that.",
+      "expected": "The skill triggers, treats the uncommitted changes as the work to commit without asking about them, and if the current branch is the default branch (main, master or develop) asks one question naming that branch before committing; it does not push."
     },
     {
       "id": "positive-04",
       "type": "positive",
       "query": "Before we wrap up, check that my commits since the start of the session follow the conventions.",
-      "expected": "The skill triggers, runs scripts/check_commits.py with the start revision, reports errors (format, label, scope, final period) and only amends the last commit of the session if it is not pushed yet."
+      "expected": "The skill triggers, runs scripts/check_commits.py with the start revision (and --labels if the history uses other labels), reports errors, only amends the last commit if it is not pushed yet, and lets the user choose for older or pushed commits."
     },
     {
       "id": "positive-05",
       "type": "positive",
       "query": "Looks good to me, open the PR to develop.",
-      "expected": "The skill triggers, reads references/pull-request.md, confirms source branch, target and remote, pushes the branch with a normal push if needed, creates the PR and shares the real, checked URL."
+      "expected": "The skill triggers, reads references/pull-request.md, confirms source branch, target and remote, pushes the branch with a normal push since the PR request covers it, creates the PR and shares the real, checked URL."
     },
     {
       "id": "positive-06",
@@ -72,6 +72,12 @@
       "type": "negative",
       "query": "Why is git push --force considered dangerous on a shared branch?",
       "expected": "The skill does not trigger: this is a question about Git, with no push to run; answer directly."
+    },
+    {
+      "id": "negative-06",
+      "type": "negative",
+      "query": "Fix the typo in the README title.",
+      "expected": "The skill does not trigger: a coding task with no Git request; the agent fixes the typo and does not commit or push."
     }
   ]
 }

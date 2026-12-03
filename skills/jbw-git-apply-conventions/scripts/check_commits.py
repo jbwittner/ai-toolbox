@@ -12,6 +12,9 @@ Usage:
              must be "label: message", with no scope.
   --labels : allowed labels, comma-separated.
 
+A breaking marker "!" before the colon is accepted (feat!: ..., feat(TICKET)!: ...),
+and subjects written by git revert (Revert "...") are accepted as they are.
+
 Exit code: 0 if everything is valid, 1 if a message is invalid,
 2 on a usage or Git error.
 It also warns when a commit is already pushed (fixing it would need a force push)
@@ -25,8 +28,9 @@ import subprocess
 import sys
 
 DEFAULT_LABELS = "feat,fix,test,refactor,docs,chore"
-SCOPED_PATTERN = re.compile(r"^(?P<label>[a-z]+)\((?P<scope>[^()\s]+)\): (?P<text>\S.*)$")
-UNSCOPED_PATTERN = re.compile(r"^(?P<label>[a-z]+): (?P<text>\S.*)$")
+SCOPED_PATTERN = re.compile(r"^(?P<label>[a-z]+)\((?P<scope>[^()\s]+)\)!?: (?P<text>\S.*)$")
+UNSCOPED_PATTERN = re.compile(r"^(?P<label>[a-z]+)!?: (?P<text>\S.*)$")
+REVERT_PATTERN = re.compile(r'^Revert ".+"$')
 MAX_SUBJECT_LENGTH = 100
 
 
@@ -46,6 +50,8 @@ def git(repo, *args, allow_failure=False):
 def check_message(subject, labels, expected_scope):
     """Return (errors, warnings) for the first line of a message."""
     errors, warnings = [], []
+    if REVERT_PATTERN.match(subject):
+        return errors, warnings
     pattern = SCOPED_PATTERN if expected_scope else UNSCOPED_PATTERN
     match = pattern.match(subject)
     if not match:
