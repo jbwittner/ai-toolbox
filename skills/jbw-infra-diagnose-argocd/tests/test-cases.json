@@ -1,0 +1,47 @@
+{
+  "skill": "jbw-infra-diagnose-argocd",
+  "cases": [
+    {
+      "id": "positive-01",
+      "type": "positive",
+      "query": "ArgoCD shows filon OutOfSync and Degraded, the pod restarts in a loop. Why?",
+      "expected": "The skill triggers, reads the Application state with read-only commands, reads the pod logs with --previous and the events, traces the cause to the manifest in the repository, and proposes a fix as a diff without applying anything."
+    },
+    {
+      "id": "positive-02",
+      "type": "positive",
+      "query": "The new app is stuck in Progressing and its ExternalSecret says SecretSyncedError.",
+      "expected": "The skill triggers, reads the ExternalSecret and the store status, lists the Secret keys without values, and concludes whether the path or key in the repository is wrong or the value is missing in the store (a manual action for the user)."
+    },
+    {
+      "id": "positive-03",
+      "type": "positive",
+      "query": "n8n stays OutOfSync even right after a sync, self-heal keeps fighting.",
+      "expected": "The skill triggers, runs argocd app diff or compares live and desired state, identifies the field mutated by a controller, and proposes ignoreDifferences with a reason or an aligned value, without patching the live resource."
+    },
+    {
+      "id": "positive-04",
+      "type": "positive",
+      "query": "Since my last merge the hostname of homepage returns 404.",
+      "expected": "The skill triggers, checks the route status conditions and gateway listeners, the backend service, and the relay entry for another cluster, then points to the repository file to fix."
+    },
+    {
+      "id": "negative-01",
+      "type": "negative",
+      "query": "Check my GitOps branch for plain secrets before I merge.",
+      "expected": "The skill does not trigger: a pre-merge check belongs to jbw-infra-check-gitops."
+    },
+    {
+      "id": "negative-02",
+      "type": "negative",
+      "query": "Add a new app on the worker cluster with a Postgres database.",
+      "expected": "The skill does not trigger: creating an application belongs to jbw-infra-generate-app."
+    },
+    {
+      "id": "negative-03",
+      "type": "negative",
+      "query": "One of my Talos nodes is NotReady, help me bring it back.",
+      "expected": "The skill does not trigger: a node failure is outside ArgoCD applications."
+    }
+  ]
+}
