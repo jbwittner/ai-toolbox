@@ -45,7 +45,7 @@ The validator already checks: valid front matter, standard keys, `name` = folder
 ## Repository
 
 - [ ] Skill row added or updated in the skills table of `README.md`.
-- [ ] "Skill dependencies" diagram up to date if the skill cites another one.
+- [ ] Skills this one cites or relies on are listed in `metadata.depends-on`, and `skill_dependencies.mjs --write` was run.
 - [ ] Version updated in the four manifests if the change is released.
 
 ## `tests/test-cases.json` format

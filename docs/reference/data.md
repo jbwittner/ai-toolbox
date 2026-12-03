@@ -12,7 +12,7 @@ YAML block at the top of the file, between two `---` lines. Allowed keys (agents
 | `description` | yes | 1 to 1024 characters; says what the skill does **and** when to use it; no `<` `>` angle brackets. |
 | `license` | no | License name or bundled license file. |
 | `compatibility` | no | 500 characters max; environment requirements. |
-| `metadata` | no | Key-value table (strings). Holds **any non-standard key** (author, version, tags...). |
+| `metadata` | no | Key-value table (strings). Holds **any non-standard key** (author, version, tags...). `metadata.depends-on` lists the skills this skill relies on (comma-separated); it feeds the dependency diagram. |
 | `allowed-tools` | no | Experimental and platform-specific: avoid it. |
 
 Example:

@@ -25,7 +25,6 @@
 
 ## Repository tools
 
-- Mermaid diagrams on GitHub: <https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams>
 - EditorConfig: <https://editorconfig.org>
 
 > These URLs change: if a link is dead, find the matching page and fix this file.

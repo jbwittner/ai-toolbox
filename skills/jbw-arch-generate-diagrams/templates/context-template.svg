@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Context view template. Replace every [[...]] placeholder, remove unused cards and
+arrows, and add more by copying a card group. Drawing order: connectors, cards, labels.
+Colors: blue = callers (inputs), indigo = component, green = direct systems (outputs),
+teal = storage, gray = supporting infrastructure, orange = essential warning.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="[[LANG]]" role="img"
+     viewBox="0 0 1500 880" width="1500" height="880"
+     aria-labelledby="context-title context-desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18">
+  <title id="context-title">[[TITLE: component, context view]]</title>
+  <desc id="context-desc">[[DESCRIPTION: what the component is connected to, and which inputs and outputs cross its boundary]]</desc>
+
+  <defs>
+    <marker id="context-arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14"
+            refX="12" refY="7" orient="auto">
+      <path d="M0,0 L14,7 L0,14 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1500" height="880" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="750" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">[[TITLE: component, context view]]</text>
+  <text x="750" y="86" text-anchor="middle" fill="#475569">[[SUBTITLE: reference branch and commit]]</text>
+
+  <!-- 1. Connectors -->
+  <line x1="380" y1="215" x2="578" y2="215" stroke="#475569" stroke-width="2" marker-end="url(#context-arrow)"/>
+  <line x1="380" y1="385" x2="578" y2="385" stroke="#475569" stroke-width="2" marker-end="url(#context-arrow)"/>
+  <line x1="920" y1="215" x2="1118" y2="215" stroke="#475569" stroke-width="2" marker-end="url(#context-arrow)"/>
+  <line x1="1120" y1="385" x2="922" y2="385" stroke="#475569" stroke-width="2" marker-end="url(#context-arrow)"/>
+  <line x1="750" y1="480" x2="750" y2="598" stroke="#475569" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#context-arrow)"/>
+
+  <!-- 2. Cards: callers (inputs) -->
+  <rect x="60" y="160" width="320" height="110" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="220" y="200" text-anchor="middle" font-weight="700" fill="#1e3a8a">[[CALLER 1]]</text>
+  <text x="220" y="232" text-anchor="middle" fill="#1e3a8a">[[ROLE: caller]]</text>
+
+  <rect x="60" y="330" width="320" height="110" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="220" y="370" text-anchor="middle" font-weight="700" fill="#1e3a8a">[[CALLER 2]]</text>
+  <text x="220" y="402" text-anchor="middle" fill="#1e3a8a">[[ROLE: caller]]</text>
+
+  <!-- 2. Cards: component (black box) -->
+  <rect x="580" y="160" width="340" height="320" rx="16" fill="#e0e7ff" stroke="#4338ca" stroke-width="3"/>
+  <text x="750" y="300" text-anchor="middle" font-size="24" font-weight="700" fill="#312e81">[[COMPONENT]]</text>
+  <text x="750" y="336" text-anchor="middle" fill="#312e81">[[ONE-LINE PURPOSE]]</text>
+
+  <!-- 2. Cards: direct systems (outputs and storage) -->
+  <rect x="1120" y="160" width="320" height="110" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="1280" y="200" text-anchor="middle" font-weight="700" fill="#14532d">[[SYSTEM 1]]</text>
+  <text x="1280" y="232" text-anchor="middle" fill="#14532d">[[ROLE: called system]]</text>
+
+  <rect x="1120" y="330" width="320" height="110" rx="12" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <text x="1280" y="370" text-anchor="middle" font-weight="700" fill="#134e4a">[[STORAGE 1]]</text>
+  <text x="1280" y="402" text-anchor="middle" fill="#134e4a">[[ROLE: storage]]</text>
+
+  <!-- 2. Cards: supporting infrastructure band -->
+  <rect x="60" y="600" width="1380" height="150" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="90" y="636" font-weight="700" fill="#334155">[[SUPPORT BAND TITLE]]</text>
+  <rect x="90" y="656" width="300" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="240" y="698" text-anchor="middle" fill="#334155">[[SUPPORT SERVICE 1]]</text>
+  <rect x="420" y="656" width="300" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="570" y="698" text-anchor="middle" fill="#334155">[[SUPPORT SERVICE 2]]</text>
+
+  <!-- 3. Connector labels (in empty lanes, clear of cards and lines) -->
+  <text x="479" y="200" text-anchor="middle" fill="#0f172a">[[EXCHANGE]]</text>
+  <text x="479" y="370" text-anchor="middle" fill="#0f172a">[[EXCHANGE]]</text>
+  <text x="1020" y="200" text-anchor="middle" fill="#0f172a">[[EXCHANGE]]</text>
+  <text x="1020" y="370" text-anchor="middle" fill="#0f172a">[[EXCHANGE]]</text>
+  <text x="766" y="545" fill="#0f172a">[[SUPPORT EXCHANGE]]</text>
+
+  <!-- Legend and scope note -->
+  <text x="60" y="800" fill="#475569">[[LEGEND: blue = caller, indigo = component, green = called system, teal = storage, dashed = supporting dependency]]</text>
+  <text x="60" y="836" fill="#475569">[[SCOPE NOTE: what is outside the known evidence]]</text>
+</svg>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Functional view template: one horizontal "Input -> Action -> Output" row per operation.
+Replace every [[...]] placeholder, remove unused rows, and copy a row group to add one.
+For a sequential chain, an asynchronous flow or a lifecycle, rearrange the cards to match
+the real behavior. Drawing order: connectors, cards, labels.
+Colors: blue = input, indigo = action, green = output, teal = storage effect,
+orange = essential warning, gray = rule note.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="[[LANG]]" role="img"
+     viewBox="0 0 1500 900" width="1500" height="900"
+     aria-labelledby="flow-title flow-desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18">
+  <title id="flow-title">[[TITLE: component, functional view]]</title>
+  <desc id="flow-desc">[[DESCRIPTION: what each operation receives, does and produces, and which storage changes]]</desc>
+
+  <defs>
+    <marker id="flow-arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14"
+            refX="12" refY="7" orient="auto">
+      <path d="M0,0 L14,7 L0,14 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1500" height="900" fill="#ffffff"/>
+
+  <!-- Title and column headers -->
+  <text x="750" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">[[TITLE: component, functional view]]</text>
+  <text x="750" y="86" text-anchor="middle" fill="#475569">[[SUBTITLE: reference branch and commit]]</text>
+  <text x="210" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">[[INPUT]]</text>
+  <text x="730" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#312e81">[[ACTION]]</text>
+  <text x="1270" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#14532d">[[OUTPUT]]</text>
+
+  <!-- 1. Connectors: row 1 -->
+  <line x1="360" y1="225" x2="518" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#flow-arrow)"/>
+  <line x1="940" y1="200" x2="1098" y2="190" stroke="#475569" stroke-width="2" marker-end="url(#flow-arrow)"/>
+  <line x1="940" y1="250" x2="1098" y2="275" stroke="#475569" stroke-width="2" marker-end="url(#flow-arrow)"/>
+  <!-- 1. Connectors: row 2 -->
+  <line x1="360" y1="515" x2="518" y2="515" stroke="#475569" stroke-width="2" marker-end="url(#flow-arrow)"/>
+  <line x1="940" y1="515" x2="1098" y2="515" stroke="#475569" stroke-width="2" marker-end="url(#flow-arrow)"/>
+
+  <!-- 2. Cards: row 1 -->
+  <rect x="60" y="160" width="300" height="130" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="210" y="208" text-anchor="middle" font-weight="700" fill="#1e3a8a">[[CALLER]]</text>
+  <text x="210" y="240" text-anchor="middle" fill="#1e3a8a">[[INPUT DATA]]</text>
+
+  <rect x="520" y="160" width="420" height="130" rx="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="730" y="208" text-anchor="middle" font-weight="700" fill="#312e81">[[1. OPERATION]]</text>
+  <text x="730" y="240" text-anchor="middle" fill="#312e81">[[WHAT THE COMPONENT DOES]]</text>
+
+  <rect x="520" y="306" width="420" height="64" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="730" y="345" text-anchor="middle" fill="#334155">[[RULE behind the output]]</text>
+
+  <rect x="1100" y="160" width="340" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="1270" y="197" text-anchor="middle" fill="#14532d">[[RESPONSE: to whom, what]]</text>
+
+  <rect x="1100" y="240" width="340" height="60" rx="12" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <text x="1270" y="277" text-anchor="middle" fill="#134e4a">[[STORAGE EFFECT: table, data]]</text>
+
+  <!-- 2. Cards: row 2 -->
+  <rect x="60" y="450" width="300" height="130" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="210" y="498" text-anchor="middle" font-weight="700" fill="#1e3a8a">[[CALLER]]</text>
+  <text x="210" y="530" text-anchor="middle" fill="#1e3a8a">[[INPUT DATA]]</text>
+
+  <rect x="520" y="450" width="420" height="130" rx="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="730" y="498" text-anchor="middle" font-weight="700" fill="#312e81">[[2. OPERATION]]</text>
+  <text x="730" y="530" text-anchor="middle" fill="#312e81">[[WHAT THE COMPONENT DOES]]</text>
+
+  <rect x="1100" y="450" width="340" height="130" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="1270" y="498" text-anchor="middle" fill="#14532d">[[RESPONSE: to whom, what]]</text>
+  <text x="1270" y="530" text-anchor="middle" fill="#14532d">[[STORAGE: read only, unchanged]]</text>
+
+  <rect x="520" y="600" width="420" height="64" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="730" y="639" text-anchor="middle" fill="#7c2d12">[[ON FAILURE: failing step and result]]</text>
+
+  <!-- Legend and scope note -->
+  <text x="60" y="800" fill="#475569">[[LEGEND: blue = input, indigo = action, green = output, teal = storage effect, orange = failure]]</text>
+  <text x="60" y="836" fill="#475569">[[SCOPE NOTE: what is outside the known evidence]]</text>
+</svg>

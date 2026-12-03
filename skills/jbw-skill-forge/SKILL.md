@@ -31,7 +31,7 @@ Meta-skill of the `ai-toolbox` plugin (domain `skill`, verb `forge`): it sets th
 5. **Write the test cases** in `tests/test-cases.json` using the format described in `references/checklist.md`: at least two positive and two negative realistic cases, the negative ones being **close** requests (same vocabulary, different intent).
 6. **Validate automatically**: run the script `scripts/validate_skill.mjs` with Node on the skill folder, with the `--strict` option. From the repository root, the command is `node <this-skill-folder>/scripts/validate_skill.mjs <skill-folder> --strict`. Fix until the result is valid.
 7. **Go through the manual checklist** in `references/checklist.md` and fix every unmet item.
-8. **Update the repository**: skill row in the skills table of the root `README.md`; "Skill dependencies" diagram if the skill cites another one; version in the four plugin manifests if the change is to be released.
+8. **Update the repository**: skill row in the skills table of the root `README.md`; if the skill cites or relies on another skill, list it in `metadata.depends-on` (comma-separated names) and regenerate the dependency diagram with `node <this-skill-folder>/scripts/skill_dependencies.mjs --write`; version in the four plugin manifests if the change is to be released.
 9. **Report** to the user: files created or changed, validator result, checklist items still open.
 
 For a **review** of an existing skill, apply steps 4 to 9 to that skill; for a **rename**, rename the folder and `name` together, update `skill` in the test cases, the `README.md` and every mention in other skills.
@@ -60,6 +60,7 @@ Examples: `jbw-skill-forge`, `jbw-git-apply-conventions`, `jbw-git-write-commit`
 
 - `SKILL.md` starts with YAML front matter between two `---` lines.
 - Allowed keys: `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`. Any other information (author, version, tags, platform-specific settings) goes **under `metadata`**, as text values.
+- `metadata.depends-on`: comma-separated names of the skills this skill cites or relies on; the validator checks they exist.
 - `name`: lowercase letters, digits and hyphens; no leading, trailing or double hyphen; equal to the folder; follows the naming convention.
 - `description`: 1024 characters max, no angle brackets; quote the value if it contains ":" followed by a space.
 - Avoid `allowed-tools`: experimental and not portable.
@@ -96,4 +97,5 @@ It is the only text the agent reads to decide whether to load the skill. It must
 - `references/platform-github-copilot.md`: GitHub Copilot specifics (CLI, VS Code); read to install or test under Copilot.
 - `references/platform-hermes-agent.md`: Hermes Agent specifics; read to install or test under Hermes.
 - `scripts/validate_skill.mjs`: validator (`--strict` option, `--help` for the list of checks).
+- `scripts/skill_dependencies.mjs`: generates `docs/diagrams/skill-dependencies.svg` from `metadata.depends-on` (`--write`, or `--check` as in CI); run at step 8.
 - `tests/test-cases.json`: trigger cases for this skill.

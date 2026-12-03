@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Sequence view template: one scenario, participants left to right, messages numbered in
+the real call order. Replace every [[...]] placeholder; add participants by copying a
+participant group and its lifeline, and messages by copying a line and its label.
+Solid arrow = call or message, dashed arrow = return (say it in the legend).
+Drawing order: frames, lifelines and messages, participant cards, labels.
+Colors: blue = caller, indigo = component parts, green = external systems,
+orange = error branch.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="[[LANG]]" role="img"
+     viewBox="0 0 1500 880" width="1500" height="880"
+     aria-labelledby="seq-title seq-desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18">
+  <title id="seq-title">[[TITLE: component, sequence: scenario]]</title>
+  <desc id="seq-desc">[[DESCRIPTION: who calls whom, in which order, and what happens on failure]]</desc>
+
+  <defs>
+    <marker id="seq-arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14"
+            refX="12" refY="7" orient="auto">
+      <path d="M0,0 L14,7 L0,14 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1500" height="880" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="750" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">[[TITLE: component, sequence: scenario]]</text>
+  <text x="750" y="86" text-anchor="middle" fill="#475569">[[SUBTITLE: reference branch and commit]]</text>
+
+  <!-- 0. Group backgrounds: error branch frame (before lifelines and messages) -->
+  <rect x="140" y="560" width="1200" height="150" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+
+  <!-- 1. Lifelines -->
+  <line x1="200" y1="200" x2="200" y2="740" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="560" y1="200" x2="560" y2="740" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="920" y1="200" x2="920" y2="740" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="1280" y1="200" x2="1280" y2="740" stroke="#94a3b8" stroke-width="2"/>
+
+  <!-- 1. Messages -->
+  <line x1="200" y1="270" x2="558" y2="270" stroke="#475569" stroke-width="2" marker-end="url(#seq-arrow)"/>
+  <line x1="560" y1="340" x2="918" y2="340" stroke="#475569" stroke-width="2" marker-end="url(#seq-arrow)"/>
+  <line x1="920" y1="410" x2="1278" y2="410" stroke="#475569" stroke-width="2" marker-end="url(#seq-arrow)"/>
+  <line x1="1280" y1="470" x2="922" y2="470" stroke="#475569" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#seq-arrow)"/>
+  <line x1="560" y1="520" x2="202" y2="520" stroke="#475569" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#seq-arrow)"/>
+  <line x1="920" y1="660" x2="562" y2="660" stroke="#475569" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#seq-arrow)"/>
+
+  <!-- 2. Participant cards -->
+  <rect x="70" y="130" width="260" height="70" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="200" y="172" text-anchor="middle" font-weight="700" fill="#1e3a8a">[[CALLER]]</text>
+  <rect x="430" y="130" width="260" height="70" rx="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="560" y="172" text-anchor="middle" font-weight="700" fill="#312e81">[[COMPONENT PART 1]]</text>
+  <rect x="790" y="130" width="260" height="70" rx="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="920" y="172" text-anchor="middle" font-weight="700" fill="#312e81">[[COMPONENT PART 2]]</text>
+  <rect x="1150" y="130" width="260" height="70" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="1280" y="172" text-anchor="middle" font-weight="700" fill="#14532d">[[EXTERNAL SYSTEM]]</text>
+
+  <!-- 3. Message labels -->
+  <text x="379" y="256" text-anchor="middle" fill="#0f172a">[[1. CALL]]</text>
+  <text x="739" y="326" text-anchor="middle" fill="#0f172a">[[2. CALL]]</text>
+  <text x="1099" y="396" text-anchor="middle" fill="#0f172a">[[3. CALL (async?)]]</text>
+  <text x="1099" y="456" text-anchor="middle" fill="#0f172a">[[4. RETURN]]</text>
+  <text x="379" y="506" text-anchor="middle" fill="#0f172a">[[5. RESPONSE]]</text>
+  <text x="164" y="592" font-weight="700" fill="#7c2d12">[[ON FAILURE: condition]]</text>
+  <text x="741" y="646" text-anchor="middle" fill="#7c2d12">[[6. ERROR RESULT]]</text>
+
+  <!-- Legend and scope note -->
+  <text x="60" y="800" fill="#475569">[[LEGEND: solid arrow = call or message, dashed arrow = return, orange frame = error branch]]</text>
+  <text x="60" y="836" fill="#475569">[[SCOPE NOTE: what is outside the known evidence]]</text>
+</svg>

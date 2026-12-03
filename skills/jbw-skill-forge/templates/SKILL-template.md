@@ -4,6 +4,7 @@ description: <Action verb> <object> to <result>. Use when <concrete situation 1>
 metadata:
   author: <author>
   version: "0.1.0"
+  # depends-on: "jbw-<other-skill>"  (only if this skill cites or relies on other skills)
 ---
 
 <!--
