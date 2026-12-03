@@ -36,7 +36,7 @@ Options:
   --help, -h        show this help
 
 Source: metadata.depends-on of each skills/<name>/SKILL.md, a comma-separated list of skill names.
-An arrow A -> B means: skill A cites or relies on skill B.
+An arrow A -> B means: skill A follows skill B during its steps.
 
 Exit codes: 0 up to date or written, 1 out of date (--check) or dependency cycle, 2 usage or read error.`;
 
@@ -127,14 +127,27 @@ function buildSvg(skills, levels) {
   out.push(`  <rect width="${WIDTH}" height="${height}" fill="#ffffff"/>`);
   out.push('');
   out.push(`  <text x="${WIDTH / 2}" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">ai-toolbox: skill dependencies</text>`);
-  out.push(`  <text x="${WIDTH / 2}" y="86" text-anchor="middle" fill="#475569">Arrow A to B: skill A cites or relies on skill B</text>`);
+  out.push(`  <text x="${WIDTH / 2}" y="86" text-anchor="middle" fill="#475569">Arrow A to B: skill A follows skill B during its steps</text>`);
   out.push('');
   out.push('  <!-- 1. Connectors -->');
-  for (const [from, to] of edges) {
+  // Spread anchors along the card edges so arrows do not meet in one point:
+  // outgoing edges sorted by target height, incoming edges sorted by source height.
+  const anchor = (list, key) => {
+    const sorted = [...list].sort((p, q) => position.get(key(p)).y - position.get(key(q)).y || key(p).localeCompare(key(q)));
+    return new Map(sorted.map((edge, i) => [edge, ((i + 1) * CARD_HEIGHT) / (sorted.length + 1)]));
+  };
+  const outY = new Map();
+  const inY = new Map();
+  for (const name of skills.keys()) {
+    for (const [edge, y] of anchor(edges.filter(([f]) => f === name), ([, t]) => t)) outY.set(edge, y);
+    for (const [edge, y] of anchor(edges.filter(([, t]) => t === name), ([f]) => f)) inY.set(edge, y);
+  }
+  for (const edge of edges) {
+    const [from, to] = edge;
     const a = position.get(from);
     const b = position.get(to);
-    const y1 = a.y + CARD_HEIGHT / 2;
-    const y2 = b.y + CARD_HEIGHT / 2;
+    const y1 = Math.round(a.y + outY.get(edge));
+    const y2 = Math.round(b.y + inY.get(edge));
     out.push(`  <line x1="${a.x + cardWidth}" y1="${y1}" x2="${b.x - 2}" y2="${y2}" stroke="#475569" stroke-width="2" marker-end="url(#deps-arrow)"/>`);
   }
   out.push('');

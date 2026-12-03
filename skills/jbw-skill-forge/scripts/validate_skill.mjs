@@ -386,7 +386,7 @@ function validateSkill(skillDir, convention) {
       }
     }
   }
-  // --- metadata.depends-on: other skills this skill cites or relies on ---------
+  // --- metadata.depends-on: other skills this skill follows during its steps ---
   const dependsOn = meta.metadata && typeof meta.metadata === 'object' ? meta.metadata['depends-on'] : undefined;
   if (dependsOn !== undefined) {
     if (typeof dependsOn !== 'string') {
