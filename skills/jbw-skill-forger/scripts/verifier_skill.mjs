@@ -2,7 +2,7 @@
 // Validateur de skills au format agentskills.io pour le plugin ai-toolbox.
 // Aucune dépendance : Node >= 20 uniquement.
 //
-// Utilisation : node verifier_skill.mjs <dossier-skill>... [--strict] [--prefixe <préfixe>]
+// Utilisation : node verifier_skill.mjs <dossier-skill>... [--strict] [--convention <fichier>]
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -231,7 +231,60 @@ function listerFichiers(dossier) {
     .map((e) => path.join(e.parentPath ?? e.path, e.name));
 }
 
-function verifierSkill(dossierSkill, prefixe) {
+// Convention : <prefixe><domaine>-<verbe>[-<objet>], domaine et verbe pris dans un vocabulaire fermé.
+function verifierConvention(nom, convention, erreur) {
+  const { prefixe, domaines, verbes, source } = convention;
+  if (!nom.startsWith(prefixe)) {
+    erreur('name', `« ${nom} » ne commence pas par le préfixe « ${prefixe} »`);
+    return;
+  }
+  const segments = nom.slice(prefixe.length).split('-').filter(Boolean);
+  const format = `${prefixe}<domaine>-<verbe>[-<objet>]`;
+  if (segments.length < 2) {
+    erreur('name', `« ${nom} » ne suit pas le format ${format}`);
+    return;
+  }
+  const [domaine, verbe] = segments;
+  if (!Object.hasOwn(domaines, domaine)) {
+    erreur('name', `domaine « ${domaine} » hors vocabulaire (${Object.keys(domaines).join(', ')}) ; `
+      + `pour en ajouter un, compléter ${source}`);
+  }
+  if (!Object.hasOwn(verbes, verbe)) {
+    const indice = Object.hasOwn(domaines, verbe) && Object.hasOwn(verbes, domaine) ? ' (domaine et verbe inversés ?)' : '';
+    erreur('name', `verbe « ${verbe} » hors vocabulaire${indice} (${Object.keys(verbes).join(', ')}) ; `
+      + `pour en ajouter un, compléter ${source}`);
+  }
+}
+
+function chargerConvention(chemin) {
+  let brut;
+  try {
+    brut = JSON.parse(readFileSync(chemin, 'utf8'));
+  } catch (e) {
+    throw new Error(`fichier de convention illisible (${chemin}) : ${e.message}`);
+  }
+  const mot = /^[a-z0-9]+$/;
+  const problemes = [];
+  if (typeof brut.prefixe !== 'string' || !/^[a-z0-9]+-$/.test(brut.prefixe)) {
+    problemes.push('« prefixe » doit être en minuscules et finir par un tiret (ex. "jbw-")');
+  }
+  for (const liste of ['domaines', 'verbes']) {
+    const valeur = brut[liste];
+    if (typeof valeur !== 'object' || valeur === null || Array.isArray(valeur) || Object.keys(valeur).length === 0) {
+      problemes.push(`« ${liste} » doit être une table non vide { "terme": "définition" }`);
+      continue;
+    }
+    for (const [terme, definition] of Object.entries(valeur)) {
+      if (!mot.test(terme)) problemes.push(`${liste} : « ${terme} » doit être un seul mot en minuscules ASCII`);
+      if (typeof definition !== 'string' || definition.trim() === '') problemes.push(`${liste} : « ${terme} » sans définition`);
+    }
+  }
+  if (problemes.length) throw new Error(`fichier de convention invalide (${chemin}) :\n  - ${problemes.join('\n  - ')}`);
+  const source = path.relative(process.cwd(), chemin) || chemin;
+  return { prefixe: brut.prefixe, domaines: brut.domaines, verbes: brut.verbes, source };
+}
+
+function verifierSkill(dossierSkill, convention) {
   const constats = [];
   const erreur = (champ, message) => constats.push({ niveau: 'erreur', champ, message });
   const avert = (champ, message) => constats.push({ niveau: 'avertissement', champ, message });
@@ -281,8 +334,7 @@ function verifierSkill(dossierSkill, prefixe) {
       erreur('name', `« ${nom} » : minuscules, chiffres et tirets uniquement, sans tiret initial, final ou double`);
     }
     if (nom !== nomDossier) erreur('name', `« ${nom} » différent du nom du dossier « ${nomDossier} »`);
-    if (prefixe && !nom.startsWith(prefixe)) erreur('name', `« ${nom} » ne commence pas par le préfixe « ${prefixe} »`);
-    if (prefixe && nom === prefixe.replace(/-$/, '')) erreur('name', 'le nom ne peut pas se réduire au préfixe');
+    verifierConvention(nom, convention, erreur);
     if (/(anthropic|claude)/.test(nom)) avert('name', 'les mots « anthropic » et « claude » sont réservés sur certaines plateformes');
   }
 
@@ -431,16 +483,18 @@ function verifierCasDeTest(donnees, nom, erreur, avert) {
 const AIDE = `Validateur de skills (norme agentskills.io, règles du plugin ai-toolbox)
 
 Utilisation :
-  node verifier_skill.mjs <dossier-skill>... [--strict] [--prefixe <préfixe>]
+  node verifier_skill.mjs <dossier-skill>... [--strict] [--convention <fichier>]
 
 Options :
-  --strict            les avertissements deviennent bloquants (mode de la CI)
-  --prefixe <p>       préfixe attendu des noms (défaut : déduit du dossier du validateur)
-  --aide, -h          affiche cette aide
+  --strict              les avertissements deviennent bloquants (mode de la CI)
+  --convention <f>      fichier de convention de nommage
+                        (défaut : references/convention-nommage.json du skill qui contient ce script)
+  --aide, -h            affiche cette aide
 
 Contrôles :
   - SKILL.md présent, front matter YAML valide, clés standard uniquement
-  - name : format kebab-case, ≤ ${LONGUEUR_MAX_NOM} caractères, égal au dossier, préfixe
+  - name : kebab-case, ≤ ${LONGUEUR_MAX_NOM} caractères, égal au dossier,
+    format <prefixe><domaine>-<verbe>[-<objet>] avec domaine et verbe du vocabulaire
   - description : présente, ${LONGUEUR_MIN_DESCRIPTION} à ${LONGUEUR_MAX_DESCRIPTION} caractères, sans chevrons,
     avec situations de déclenchement (« À utiliser quand… »), sans termes vagues
   - corps non vide, ≤ ${LIGNES_MAX_CORPS} lignes recommandées, sans noms d'outils de plateforme
@@ -450,32 +504,39 @@ Contrôles :
 
 Codes de sortie : 0 conforme, 1 non conforme, 2 mauvaise utilisation.`;
 
-function prefixeParDefaut() {
-  const dossierSkill = path.basename(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'));
-  return dossierSkill.endsWith('atelier-skills') ? dossierSkill.slice(0, -'atelier-skills'.length) : '';
-}
+const CONVENTION_PAR_DEFAUT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)), '..', 'references', 'convention-nommage.json',
+);
 
 function principal(argv) {
   const dossiers = [];
   let strict = false;
-  let prefixe = prefixeParDefaut();
+  let cheminConvention = CONVENTION_PAR_DEFAUT;
   for (let k = 0; k < argv.length; k++) {
     const a = argv[k];
     if (a === '--strict') strict = true;
     else if (a === '--aide' || a === '-h' || a === '--help') { console.log(AIDE); return 0; }
-    else if (a === '--prefixe') {
-      if (argv[k + 1] === undefined) { console.error('Option --prefixe : valeur manquante.'); return 2; }
-      prefixe = argv[++k];
-    } else if (a.startsWith('--prefixe=')) prefixe = a.slice('--prefixe='.length);
+    else if (a === '--convention') {
+      if (argv[k + 1] === undefined) { console.error('Option --convention : valeur manquante.'); return 2; }
+      cheminConvention = path.resolve(argv[++k]);
+    } else if (a.startsWith('--convention=')) cheminConvention = path.resolve(a.slice('--convention='.length));
     else if (a.startsWith('-')) { console.error(`Option inconnue : ${a}\n\n${AIDE}`); return 2; }
     else dossiers.push(a);
   }
   if (dossiers.length === 0) { console.error(`Aucun dossier de skill indiqué.\n\n${AIDE}`); return 2; }
 
+  let convention;
+  try {
+    convention = chargerConvention(cheminConvention);
+  } catch (e) {
+    console.error(`✖ ${e.message}`);
+    return 2;
+  }
+
   const symboles = { erreur: '✖', avertissement: '⚠', info: 'ℹ' };
   let nonConformes = 0;
   for (const dossier of dossiers) {
-    const constats = verifierSkill(dossier, prefixe);
+    const constats = verifierSkill(dossier, convention);
     const nbErreurs = constats.filter((c) => c.niveau === 'erreur').length;
     const nbAvert = constats.filter((c) => c.niveau === 'avertissement').length;
     const echec = nbErreurs > 0 || (strict && nbAvert > 0);

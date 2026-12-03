@@ -1,0 +1,31 @@
+{
+  "format": "<prefixe><domaine>-<verbe>[-<objet>]",
+  "prefixe": "jbw-",
+  "domaines": {
+    "skill": "Les skills du plugin eux-mêmes : création, révision, validation.",
+    "git": "Historique et collaboration Git : commits, branches, pull requests, versions.",
+    "code": "Code source et tests : écriture, refactorisation, revue technique, débogage, stratégie et écriture de tests.",
+    "archi": "Architecture logicielle : découpage, choix techniques, diagrammes, décisions d'architecture.",
+    "donnees": "Données : SQL, schémas, migrations de données, analyse de jeux de données.",
+    "infra": "Infrastructure et livraison : CI/CD, déploiement, conteneurs, configuration d'environnements.",
+    "securite": "Sécurité : revue de sécurité, dépendances vulnérables, secrets, durcissement.",
+    "doc": "Documentation technique ou fonctionnelle : guides, ADR, README, spécifications.",
+    "projet": "Pilotage de projet : cadrage, découpage, planification, suivi, réunions et comptes rendus."
+  },
+  "verbes": {
+    "forger": "Créer, réviser et valider de bout en bout un artefact outillé (gabarit, règles, contrôle).",
+    "rediger": "Produire un texte structuré à partir d'éléments fournis.",
+    "generer": "Produire du code ou des fichiers à partir d'une spécification.",
+    "relire": "Examiner un contenu existant et formuler des remarques argumentées.",
+    "verifier": "Contrôler la conformité d'un contenu à des règles explicites.",
+    "analyser": "Examiner des données, du code ou des documents pour en tirer un constat.",
+    "diagnostiquer": "Trouver la cause d'un problème observé et proposer une correction.",
+    "expliquer": "Rendre compréhensible un code, un concept ou une décision pour un public donné.",
+    "synthetiser": "Condenser un contenu long en points clés.",
+    "traduire": "Passer d'une langue ou d'un format à un autre sans perte de sens.",
+    "refactoriser": "Restructurer un contenu sans changer son comportement ni son sens.",
+    "migrer": "Faire passer d'une version, d'un outil ou d'une plateforme à une autre.",
+    "planifier": "Découper un objectif en étapes ordonnées.",
+    "estimer": "Chiffrer un effort, un coût ou un délai, avec ses hypothèses."
+  }
+}

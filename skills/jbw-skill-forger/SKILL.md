@@ -1,14 +1,14 @@
 ---
-name: jbw-atelier-skills
-description: Crée, révise et valide les skills du plugin ai-toolbox selon la norme agentskills.io (SKILL.md portable, front matter, cas de test, validateur strict). À utiliser quand l'utilisateur veut ajouter un nouveau skill jbw-, renommer ou restructurer un skill existant, corriger une description qui ne se déclenche pas au bon moment, ou vérifier un skill avant de le committer.
+name: jbw-skill-forger
+description: Forge les skills du plugin ai-toolbox de bout en bout (nommage domaine-verbe, SKILL.md portable agentskills.io, cas de test, validation stricte). À utiliser quand l'utilisateur veut ajouter un nouveau skill jbw-, renommer ou restructurer un skill existant, corriger une description qui ne se déclenche pas au bon moment, ou vérifier un skill avant de le committer.
 metadata:
   auteur: jbwittner
   version: "0.1.0"
 ---
 
-# Atelier de skills
+# Forge de skills
 
-Méta-skill du plugin `ai-toolbox` : il fixe les règles de rédaction et guide la création, la révision et la validation de tous les autres skills `jbw-`. Tous les chemins cités ici sont relatifs à la racine de ce skill.
+Méta-skill du plugin `ai-toolbox` (domaine `skill`, verbe `forger`) : il fixe la convention de nommage et les règles de rédaction, et guide la création, la révision et la validation de tous les autres skills `jbw-`. Tous les chemins cités ici sont relatifs à la racine de ce skill.
 
 ## Quand l'utiliser
 
@@ -25,7 +25,7 @@ Méta-skill du plugin `ai-toolbox` : il fixe les règles de rédaction et guide 
 ## Étapes obligatoires
 
 1. **Cadrer le besoin.** Obtenir de l'utilisateur, en une ou deux questions si nécessaire : la tâche que le skill accomplit, trois situations concrètes où il doit se déclencher, deux situations proches où il ne doit **pas** se déclencher, et le résultat attendu.
-2. **Nommer.** Choisir un nom en kebab-case commençant par `jbw-` (64 caractères maximum), parlant et centré sur l'action ou le domaine. Le nom du dossier est identique au `name`. Vérifier qu'aucun skill existant ne couvre déjà le besoin.
+2. **Nommer** selon la convention ci-dessous : choisir le domaine puis le verbe dans `references/convention-nommage.json`, ajouter un objet si le verbe seul est ambigu. Le nom du dossier est identique au `name`. Vérifier qu'aucun skill existant ne couvre déjà le besoin. Si aucun domaine ou verbe ne convient, proposer à l'utilisateur un nouveau terme avec sa définition et, après accord, l'ajouter au fichier de convention.
 3. **Créer l'arborescence** dans `skills/<nom>/` du dépôt : `SKILL.md` et `tests/cas-de-test.json` (obligatoires), puis `references/`, `modeles/`, `scripts/` seulement s'ils servent.
 4. **Rédiger `SKILL.md`** à partir du gabarit `modeles/modele-SKILL.md`, en respectant les règles de rédaction ci-dessous.
 5. **Écrire les cas de test** dans `tests/cas-de-test.json` selon le format décrit dans `references/liste-de-controle.md` : au moins deux cas positifs et deux cas négatifs réalistes, les négatifs étant des demandes **voisines** (même vocabulaire, autre intention).
@@ -36,13 +36,31 @@ Méta-skill du plugin `ai-toolbox` : il fixe les règles de rédaction et guide 
 
 Pour une **révision** de skill existant, appliquer les étapes 4 à 9 sur le skill concerné ; pour un **renommage**, renommer le dossier et le `name` ensemble, mettre à jour `skill` dans les cas de test, le `README.md` et toute mention dans les autres skills.
 
+## Convention de nommage
+
+Format : `jbw-<domaine>-<verbe>[-<objet>]`, tout en minuscules ASCII, sans accents (« rédiger » s'écrit `rediger`).
+
+| Segment | Rôle | Règle |
+|---|---|---|
+| `jbw-` | Préfixe du plugin | Toujours présent. |
+| domaine | Regroupe les skills dans les listes et l'autocomplétion | Un seul mot, pris dans la liste fermée `domaines`. |
+| verbe | Dit l'action, à l'infinitif | Un seul mot, pris dans la liste fermée `verbes`. |
+| objet | Précise le livrable si le verbe seul est ambigu | Facultatif, libre, un ou plusieurs mots. |
+
+Exemples : `jbw-skill-forger`, `jbw-git-rediger-commit`, `jbw-git-relire-pr`, `jbw-code-generer-tests`, `jbw-infra-diagnostiquer-ci`, `jbw-projet-synthetiser-reunion`.
+
+- Choisir le domaine selon **l’objet traité**, pas selon l’outil utilisé : relire une pull request relève de `git`, relire un module de `code` ; les tests relèvent de `code`, les réunions de `projet`, une revue de sécurité de `securite` même si elle porte sur du code.
+- Préférer un verbe précis (`diagnostiquer`) à un verbe large (`analyser`) quand les deux conviennent.
+- Paires voisines : `rediger` produit du texte, `generer` du code ou des fichiers ; `relire` formule des remarques libres, `verifier` contrôle des règles explicites ; `expliquer` vise la compréhension d'un public, `synthetiser` la concision.
+- Le vocabulaire (préfixe, domaines, verbes et leurs définitions) est dans `references/convention-nommage.json`, que le validateur applique. Ajouter un terme est une décision explicite : définition claire, sans recouvrement avec un terme existant, mentionnée dans la pull request.
+
 ## Règles de rédaction
 
 ### Format (norme agentskills.io)
 
 - `SKILL.md` commence par un front matter YAML entre deux lignes `---`.
 - Clés autorisées : `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`. Toute autre information (auteur, version, tags, réglages propres à une plateforme) va **sous `metadata`**, en valeurs texte.
-- `name` : minuscules, chiffres et tirets ; ni tiret initial, final ou double ; identique au dossier ; préfixe `jbw-`.
+- `name` : minuscules, chiffres et tirets ; ni tiret initial, final ou double ; identique au dossier ; conforme à la convention de nommage.
 - `description` : 1024 caractères maximum, sans chevrons ; mettre la valeur entre guillemets si elle contient « : » suivi d'une espace.
 - Éviter `allowed-tools` : expérimental et non portable.
 
@@ -71,6 +89,7 @@ C'est le seul texte lu par l'agent pour décider de charger le skill. Elle doit 
 ## Ressources
 
 - `modeles/modele-SKILL.md` : gabarit à copier pour tout nouveau skill.
+- `references/convention-nommage.json` : préfixe, domaines et verbes autorisés, avec leurs définitions ; à lire à l'étape 2.
 - `references/liste-de-controle.md` : checklist manuelle et format de `tests/cas-de-test.json` ; à lire aux étapes 5 et 7.
 - `references/plateforme-claude-code.md` : particularités Claude Code (plugin, espace de noms, découverte) ; à lire si le skill vise surtout Claude Code.
 - `references/plateforme-github-copilot.md` : particularités GitHub Copilot (CLI, VS Code) ; à lire pour une installation ou un test sous Copilot.

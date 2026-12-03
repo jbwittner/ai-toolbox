@@ -54,7 +54,7 @@ jobs:
             echo "✖ aucun skill trouvé dans skills/"
             exit 1
           fi
-          node skills/jbw-atelier-skills/scripts/verifier_skill.mjs "${dossiers[@]}" --strict
+          node skills/jbw-skill-forger/scripts/verifier_skill.mjs "${dossiers[@]}" --strict
 
       - name: Chaque skill figure dans le tableau du README
         run: |

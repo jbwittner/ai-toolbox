@@ -2,26 +2,26 @@
 
 ## Validateur en ligne de commande
 
-Script : `skills/jbw-atelier-skills/scripts/verifier_skill.mjs` (Node ≥ 20, aucune dépendance).
+Script : `skills/jbw-skill-forger/scripts/verifier_skill.mjs` (Node ≥ 20, aucune dépendance).
 
 ```bash
-node skills/jbw-atelier-skills/scripts/verifier_skill.mjs <dossier-skill>... [--strict] [--prefixe <préfixe>]
+node skills/jbw-skill-forger/scripts/verifier_skill.mjs <dossier-skill>... [--strict] [--convention <fichier>]
 ```
 
 | Option | Effet |
 |---|---|
 | `<dossier-skill>...` | Un ou plusieurs dossiers de skill (ex. `skills/*/`). |
 | `--strict` | Les avertissements deviennent bloquants. Mode utilisé par la CI. |
-| `--prefixe <p>` | Préfixe attendu des noms. Par défaut : déduit du dossier du validateur (`jbw-atelier-skills` → `jbw-`). |
+| `--convention <f>` | Fichier de convention de nommage. Par défaut : `references/convention-nommage.json` du skill qui contient le validateur. |
 | `--aide`, `-h` | Affiche l'aide. |
 
-Codes de sortie : `0` conforme, `1` au moins un skill non conforme, `2` mauvaise utilisation.
+Codes de sortie : `0` conforme, `1` au moins un skill non conforme, `2` mauvaise utilisation ou fichier de convention invalide.
 
 Contrôles effectués :
 
 - présence de `SKILL.md` et d'un front matter YAML valide (sous-ensemble YAML : tables, listes simples, scalaires, blocs `|` et `>`) ;
 - clés limitées à la norme agentskills.io (les autres doivent aller sous `metadata`) ;
-- `name` : format, longueur, égalité avec le dossier, préfixe ;
+- `name` : format, longueur, égalité avec le dossier, convention `jbw-<domaine>-<verbe>[-<objet>]` avec domaine et verbe du vocabulaire ;
 - `description` : présence, longueur, absence de chevrons, formulation de déclenchement (« À utiliser quand… »), termes vagues ;
 - corps non vide, longueur raisonnable ;
 - fichiers cités (liens Markdown et chemins `references/…`, `modeles/…`, `scripts/…`, `tests/…`, `assets/…`) existants ;

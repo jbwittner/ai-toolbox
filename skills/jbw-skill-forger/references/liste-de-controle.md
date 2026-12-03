@@ -4,11 +4,14 @@
 
 ## Contrôles automatiques (rappel)
 
-Le validateur vérifie déjà : front matter valide, clés standard, `name` = dossier, préfixe `jbw-`, `description` présente, assez longue et avec déclencheurs, fichiers cités existants, fichiers annexes cités, chemins relatifs, présence et structure de `tests/cas-de-test.json`. Les points ci-dessous demandent un jugement humain.
+Le validateur vérifie déjà : front matter valide, clés standard, `name` = dossier, format `jbw-<domaine>-<verbe>[-<objet>]` avec domaine et verbe du vocabulaire, `description` présente, assez longue et avec déclencheurs, fichiers cités existants, fichiers annexes cités, chemins relatifs, présence et structure de `tests/cas-de-test.json`. Les points ci-dessous demandent un jugement humain.
 
 ## Nom et description
 
-- [ ] Le nom dit le domaine ou l'action ; il ne recouvre pas un skill existant.
+- [ ] Le domaine correspond à l'objet traité (pas à l'outil utilisé) et le verbe est le plus précis disponible.
+- [ ] L'objet, s'il est présent, lève une ambiguïté réelle ; s'il est absent, le nom reste clair sans lui.
+- [ ] Le nom ne recouvre pas un skill existant.
+- [ ] Tout terme ajouté à `references/convention-nommage.json` a une définition claire, ne recouvre aucun terme existant et est signalé dans la pull request.
 - [ ] La description commence par ce que fait le skill (verbe d'action + objet + résultat).
 - [ ] Elle cite au moins trois situations de déclenchement concrètes et réalistes.
 - [ ] Elle ne déclencherait pas le skill sur les cas négatifs du fichier de tests.
@@ -49,7 +52,7 @@ Le validateur vérifie déjà : front matter valide, clés standard, `name` = do
 
 ```json
 {
-  "skill": "jbw-<nom-du-skill>",
+  "skill": "jbw-<domaine>-<verbe>[-<objet>]",
   "cas": [
     {
       "id": "positif-01",

@@ -10,7 +10,7 @@
 
 - Le front matter est analysé par un **analyseur YAML minimal** intégré au script, pour éviter toute dépendance. Il couvre le sous-ensemble utile aux skills : tables imbriquées, listes de scalaires (en bloc ou `[a, b]`), chaînes simples ou entre guillemets, blocs `|` et `>`.
 - Ce qu'il refuse volontairement (et qui casse souvent ailleurs) : tabulations d'indentation, clés dupliquées, `: ` non protégé dans une valeur sans guillemets, mappages en ligne `{…}`, ancres et alias.
-- Le préfixe attendu est déduit du nom du dossier qui contient le validateur (`jbw-atelier-skills` → `jbw-`) : renommer le préfixe du dépôt ne demande pas de modifier le script.
+- La convention de nommage (préfixe, domaines, verbes) est une **donnée** (`references/convention-nommage.json` du méta-skill), pas du code : enrichir le vocabulaire ou changer de préfixe ne demande pas de modifier le script. Le validateur refuse un fichier de convention mal formé (code de sortie 2).
 - Mode `--strict` : tout avertissement devient une erreur. La CI l'impose.
 
 ## Portabilité des skills

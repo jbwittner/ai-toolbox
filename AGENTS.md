@@ -4,13 +4,13 @@
 
 - Ce dépôt est un **marketplace de plugin** contenant **un seul plugin** : `ai-toolbox`.
 - Ce n'est pas une application : pas de manifeste de paquet, pas de build, pas de lanceur de tests global.
-- Les skills vivent directement dans `skills/<nom-du-skill>/SKILL.md`, avec `jbw-` comme préfixe obligatoire.
+- Les skills vivent directement dans `skills/<nom-du-skill>/SKILL.md` ; nom au format `jbw-<domaine>-<verbe>[-<objet>]`.
 - Plateformes cibles : Claude Code, GitHub Copilot (CLI et VS Code) et Hermes Agent.
 
 ## Arborescence d'un skill
 
 ```
-skills/jbw-<nom>/
+skills/jbw-<domaine>-<verbe>[-<objet>]/
   SKILL.md                 # obligatoire
   tests/cas-de-test.json   # obligatoire
   references/              # facultatif : documentation chargée à la demande
@@ -28,9 +28,9 @@ skills/jbw-<nom>/
 
 ## Règles de rédaction des skills
 
-Les règles complètes sont dans `skills/jbw-atelier-skills/SKILL.md` ; le gabarit est `skills/jbw-atelier-skills/modeles/modele-SKILL.md` et la checklist `skills/jbw-atelier-skills/references/liste-de-controle.md`. En résumé :
+Les règles complètes sont dans `skills/jbw-skill-forger/SKILL.md` ; le gabarit est `skills/jbw-skill-forger/modeles/modele-SKILL.md` et la checklist `skills/jbw-skill-forger/references/liste-de-controle.md`. En résumé :
 
-- `name` = nom du dossier, en kebab-case, commençant par `jbw-`.
+- `name` = nom du dossier, au format `jbw-<domaine>-<verbe>[-<objet>]` : domaine et verbe pris dans `skills/jbw-skill-forger/references/convention-nommage.json` (liste fermée, appliquée par le validateur), objet facultatif. Ajouter un domaine ou un verbe = modifier ce fichier et le signaler dans la pull request.
 - Tout en français, sauf clés YAML imposées, noms de commandes, noms de produits et nom de fichier `SKILL.md`.
 - Front matter limité aux clés standard (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) ; toute clé non standard va **sous `metadata`**.
 - `description` : dit **ce que fait** le skill **et** donne des **situations de déclenchement concrètes** (« À utiliser quand… »).
@@ -43,10 +43,10 @@ Les règles complètes sont dans `skills/jbw-atelier-skills/SKILL.md` ; le gabar
 Pour chaque skill neuf ou modifié, depuis la racine du dépôt :
 
 ```bash
-node skills/jbw-atelier-skills/scripts/verifier_skill.mjs skills/<nom-du-skill> --strict
+node skills/jbw-skill-forger/scripts/verifier_skill.mjs skills/<nom-du-skill> --strict
 ```
 
-Puis dérouler la checklist manuelle (`skills/jbw-atelier-skills/references/liste-de-controle.md`).
+Puis dérouler la checklist manuelle (`skills/jbw-skill-forger/references/liste-de-controle.md`).
 La CI (`.github/workflows/verifier-skills.yml`) relance le validateur en `--strict` sur tous les skills et contrôle la synchronisation des manifestes.
 
 ## Versionnement

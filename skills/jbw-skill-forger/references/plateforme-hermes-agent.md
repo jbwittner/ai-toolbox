@@ -3,7 +3,7 @@
 ## Installation
 
 - Hermes Agent (Nous Research) charge les skills au format agentskills.io depuis `~/.hermes/skills/`.
-- Méthode sûre : copier ou lier chaque dossier de skill voulu, par exemple `~/.hermes/skills/jbw-atelier-skills/`.
+- Méthode sûre : copier ou lier chaque dossier de skill voulu, par exemple `~/.hermes/skills/jbw-skill-forger/`.
 - Hermes propose aussi des commandes de gestion des skills (installation depuis un dépôt, liste, mise à jour) : consulter l'aide de la commande `hermes` installée et la documentation (voir `docs/transverse/liens.md` du dépôt), car leur syntaxe évolue.
 
 ## Test d'un skill
