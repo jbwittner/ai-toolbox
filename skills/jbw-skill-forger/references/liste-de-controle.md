@@ -4,7 +4,7 @@
 
 ## Contrôles automatiques (rappel)
 
-Le validateur vérifie déjà : front matter valide, clés standard, `name` = dossier, format `jbw-<domaine>-<verbe>[-<objet>]` avec domaine et verbe du vocabulaire, `description` présente, assez longue et avec déclencheurs, fichiers cités existants, fichiers annexes cités, chemins relatifs, présence et structure de `tests/cas-de-test.json`. Les points ci-dessous demandent un jugement humain.
+Le validateur vérifie déjà : front matter valide, clés standard, `name` = dossier, format `jbw-<domaine>-<verbe>[-<objet>]` avec domaine et verbe du vocabulaire, `description` présente, assez longue et avec déclencheurs, fichiers cités existants, fichiers annexes cités, chemins relatifs, présence et structure de `tests/cas-de-test.json`, absence de tiret cadratin (U+2014). Les points ci-dessous demandent un jugement humain.
 
 ## Nom et description
 

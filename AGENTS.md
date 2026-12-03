@@ -1,4 +1,4 @@
-# AGENTS.md — règles du dépôt `ai-toolbox`
+# AGENTS.md : règles du dépôt `ai-toolbox`
 
 ## Portée
 
@@ -32,6 +32,7 @@ Les règles complètes sont dans `skills/jbw-skill-forger/SKILL.md` ; le gabarit
 
 - `name` = nom du dossier, au format `jbw-<domaine>-<verbe>[-<objet>]` : domaine et verbe pris dans `skills/jbw-skill-forger/references/convention-nommage.json` (liste fermée, appliquée par le validateur), objet facultatif. Ajouter un domaine ou un verbe = modifier ce fichier et le signaler dans la pull request.
 - Tout en français, sauf clés YAML imposées, noms de commandes, noms de produits et nom de fichier `SKILL.md`.
+- Aucun tiret cadratin (U+2014) dans aucun fichier du dépôt : utiliser « : », « , », des parenthèses ou un tiret simple (contrôlé par le validateur pour les skills, et par la CI pour tout le dépôt).
 - Front matter limité aux clés standard (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) ; toute clé non standard va **sous `metadata`**.
 - `description` : dit **ce que fait** le skill **et** donne des **situations de déclenchement concrètes** (« À utiliser quand… »).
 - Pas de noms d'outils propres à une plateforme dans les étapes obligatoires : décrire l'action (« lire le fichier », « exécuter la commande »), pas l'outil.
@@ -47,7 +48,7 @@ node skills/jbw-skill-forger/scripts/verifier_skill.mjs skills/<nom-du-skill> --
 ```
 
 Puis dérouler la checklist manuelle (`skills/jbw-skill-forger/references/liste-de-controle.md`).
-La CI (`.github/workflows/verifier-skills.yml`) relance le validateur en `--strict` sur tous les skills et contrôle la synchronisation des manifestes.
+La CI (`.github/workflows/verifier-skills.yml`) relance le validateur en `--strict` sur tous les skills, contrôle la synchronisation des manifestes et rejette tout tiret cadratin (U+2014).
 
 ## Versionnement
 

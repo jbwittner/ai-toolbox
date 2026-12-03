@@ -15,6 +15,9 @@ const LONGUEUR_MIN_DESCRIPTION = 80;
 const LONGUEUR_MAX_COMPATIBILITE = 500;
 const LIGNES_MAX_CORPS = 500;
 const MIN_CAS_PAR_TYPE = 2;
+// Écrit en échappement pour que ce fichier ne contienne pas le caractère qu'il interdit.
+const TIRET_CADRATIN = '\u2014';
+const MAX_LIGNES_SIGNALEES = 10;
 const DOSSIERS_ANNEXES = ['references', 'modeles', 'scripts', 'tests', 'assets'];
 const DOSSIERS_A_CITER = ['references', 'modeles'];
 
@@ -442,6 +445,22 @@ function verifierSkill(dossierSkill, convention) {
     if (donnees !== undefined) verifierCasDeTest(donnees, nom, erreur, avert);
   }
 
+  // --- typographie : tiret cadratin interdit dans tous les fichiers du skill ---
+  for (const fichier of listerFichiers(racine)) {
+    const contenu = readFileSync(fichier);
+    if (contenu.includes(0)) continue; // fichier binaire
+    const relatif = path.relative(racine, fichier).split(path.sep).join('/');
+    const lignes = contenu.toString('utf8').split(/\r?\n/);
+    const fautives = [];
+    lignes.forEach((l, k) => { if (l.includes(TIRET_CADRATIN)) fautives.push(k + 1); });
+    if (fautives.length) {
+      const affichees = fautives.slice(0, MAX_LIGNES_SIGNALEES).join(', ');
+      const suite = fautives.length > MAX_LIGNES_SIGNALEES ? ` (+ ${fautives.length - MAX_LIGNES_SIGNALEES} autres)` : '';
+      erreur('typographie', `tiret cadratin (U+2014) dans ${relatif}, ligne(s) ${affichees}${suite} : `
+        + 'utiliser « : », « , », des parenthèses ou un tiret simple');
+    }
+  }
+
   return constats;
 }
 
@@ -501,6 +520,7 @@ Contrôles :
   - chemins relatifs à la racine du skill ; fichiers cités existants ;
     fichiers de references/ et modeles/ cités
   - tests/cas-de-test.json présent, valide, avec ≥ ${MIN_CAS_PAR_TYPE} cas positifs et ≥ ${MIN_CAS_PAR_TYPE} négatifs
+  - aucun tiret cadratin (U+2014) dans les fichiers texte du skill (erreur bloquante)
 
 Codes de sortie : 0 conforme, 1 non conforme, 2 mauvaise utilisation.`;
 
@@ -543,7 +563,7 @@ function principal(argv) {
     if (echec) nonConformes++;
     const libelle = path.relative(process.cwd(), path.resolve(dossier)) || '.';
     const etat = echec ? '✖ NON CONFORME' : '✔ conforme';
-    console.log(`${etat} — ${libelle} (${nbErreurs} erreur(s), ${nbAvert} avertissement(s)${strict ? ', mode strict' : ''})`);
+    console.log(`${etat} : ${libelle} (${nbErreurs} erreur(s), ${nbAvert} avertissement(s)${strict ? ', mode strict' : ''})`);
     for (const c of constats) console.log(`  ${symboles[c.niveau]} [${c.champ}] ${c.message}`);
   }
   if (dossiers.length > 1) {

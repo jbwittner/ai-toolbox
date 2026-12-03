@@ -17,6 +17,23 @@ jobs:
       - name: Récupérer le dépôt
         uses: actions/checkout@v5
 
+      - name: Aucun tiret cadratin (U+2014)
+        run: |
+          # Motif écrit en octets UTF-8 (E2 80 94) pour que ce fichier ne contienne pas le caractère.
+          motif=$'\xe2\x80\x94'
+          set +e
+          LC_ALL=C git grep -n -I -F "$motif"
+          statut=$?
+          set -e
+          if [ "$statut" -eq 0 ]; then
+            echo "✖ tiret cadratin (U+2014) interdit : le remplacer par « : », « , », des parenthèses ou un tiret simple."
+            exit 1
+          elif [ "$statut" -gt 1 ]; then
+            echo "✖ échec de git grep (code $statut)"
+            exit "$statut"
+          fi
+          echo "✔ aucun tiret cadratin"
+
       - name: Installer Node
         uses: actions/setup-node@v5
         with:

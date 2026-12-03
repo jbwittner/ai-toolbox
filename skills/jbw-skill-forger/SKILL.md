@@ -68,6 +68,7 @@ Exemples : `jbw-skill-forger`, `jbw-git-rediger-commit`, `jbw-git-relire-pr`, `j
 
 - Tout en français : front matter (valeurs), corps, références, gabarits, cas de test, messages des scripts.
 - Restent tels quels : clés YAML imposées, noms de commandes, noms de produits, nom de fichier `SKILL.md`.
+- Aucun tiret cadratin (U+2014) : utiliser « : », « , », des parenthèses ou un tiret simple. Le validateur et la CI du dépôt le rejettent.
 
 ### Description
 

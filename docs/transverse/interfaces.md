@@ -27,7 +27,8 @@ Contrôles effectués :
 - fichiers cités (liens Markdown et chemins `references/…`, `modeles/…`, `scripts/…`, `tests/…`, `assets/…`) existants ;
 - fichiers de `references/` et `modeles/` effectivement cités ;
 - chemins absolus ou relatifs à la racine du dépôt ; noms d'outils propres à une plateforme ;
-- `tests/cas-de-test.json` : présent, JSON valide, structure conforme, cas positifs et négatifs.
+- `tests/cas-de-test.json` : présent, JSON valide, structure conforme, cas positifs et négatifs ;
+- aucun tiret cadratin (U+2014) dans les fichiers texte du skill (erreur bloquante, avec fichier et lignes).
 
 ## Consommation par les plateformes
 
@@ -44,7 +45,8 @@ Toutes chargent d'abord `name` et `description` (pour décider du déclenchement
 
 Workflow : `.github/workflows/verifier-skills.yml`, sur `push` vers `main` et sur chaque pull request.
 
-1. Copies `.claude-plugin/` ↔ `.github/plugin/` identiques.
-2. Cohérence nom / version / description entre `plugin.json` et `marketplace.json`.
-3. Validation `--strict` de chaque dossier `skills/*/`.
-4. Chaque skill est mentionné dans le tableau du `README.md`.
+1. Aucun tiret cadratin (U+2014) dans les fichiers suivis par git, y compris hors des skills.
+2. Copies `.claude-plugin/` ↔ `.github/plugin/` identiques.
+3. Cohérence nom / version / description entre `plugin.json` et `marketplace.json`.
+4. Validation `--strict` de chaque dossier `skills/*/`.
+5. Chaque skill est mentionné dans le tableau du `README.md`.
