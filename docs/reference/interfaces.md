@@ -12,7 +12,7 @@ node skills/jbw-skill-forge/scripts/validate_skill.mjs <skill-dir>... [--strict]
 |---|---|
 | `<skill-dir>...` | One or more skill folders (e.g. `skills/*/`). |
 | `--strict` | Warnings become blocking. Mode used by CI. |
-| `--convention <f>` | Naming convention file. Default: `references/naming-convention.json` of the skill that contains the validator. |
+| `--convention <f>` | Naming convention file. Default: `skills/jbw-skill-forge/references/naming-convention.json` of the current Git working copy, else the one next to the validator. |
 | `--help`, `-h` | Shows the help. |
 
 Exit codes: `0` valid, `1` at least one invalid skill, `2` usage error or invalid convention file.
@@ -37,6 +37,8 @@ Script: `skills/jbw-skill-forge/scripts/skill_dependencies.mjs` (Node >= 20, no 
 ```bash
 node skills/jbw-skill-forge/scripts/skill_dependencies.mjs (--write | --check) [--root <repo>] [--output <file>]
 ```
+
+Default root: the top of the current Git working copy (run it from the ai-toolbox working copy, not from an installed plugin).
 
 Exit codes: `0` written or up to date, `1` out of date (`--check`) or dependency cycle, `2` usage or read error.
 
