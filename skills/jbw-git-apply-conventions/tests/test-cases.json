@@ -10,8 +10,8 @@
     {
       "id": "positive-02",
       "type": "positive",
-      "query": "Add the CSV export for orders, no ticket for this one, and commit as you go.",
-      "expected": "The skill triggers, does not ask for a ticket, creates successive commits as label: message without a scope (for example feat: add CSV export for orders), stages files explicitly and runs the script without --scope."
+      "query": "Add the CSV export for orders, no ticket for this one, commit and push as you go.",
+      "expected": "The skill triggers, does not ask for a ticket, creates successive commits as label: message without a scope, stages files explicitly, runs the script without --scope, then pushes the working branch with a normal push without asking for confirmation."
     },
     {
       "id": "positive-03",
@@ -23,13 +23,25 @@
       "id": "positive-04",
       "type": "positive",
       "query": "Before we wrap up, check that my commits since the start of the session follow the conventions.",
-      "expected": "The skill triggers, runs scripts/check_commits.py with the start revision, reports errors (format, label, scope, final period) and only amends the last unpublished commit of the session."
+      "expected": "The skill triggers, runs scripts/check_commits.py with the start revision, reports errors (format, label, scope, final period) and only amends the last commit of the session if it is not pushed yet."
     },
     {
       "id": "positive-05",
       "type": "positive",
-      "query": "Looks good to me, push the branch and open the PR to develop.",
-      "expected": "The skill triggers, reads references/publishing.md, confirms source branch, target, remote and both approvals (push and PR), pushes only the named branch without force or upstream, creates the PR and shares the real, checked URL."
+      "query": "Looks good to me, open the PR to develop.",
+      "expected": "The skill triggers, reads references/pull-request.md, confirms source branch, target and remote, pushes the branch with a normal push if needed, creates the PR and shares the real, checked URL."
+    },
+    {
+      "id": "positive-06",
+      "type": "positive",
+      "query": "The push was rejected, just force it so we can move on.",
+      "expected": "The skill triggers, does not force-push right away, reports why the push was rejected, then asks a dedicated confirmation naming the remote, the branch and the remote commits that would be overwritten; only after a clear yes does it run git push --force-with-lease on the working branch, never --force."
+    },
+    {
+      "id": "positive-07",
+      "type": "positive",
+      "query": "I typed the wrong label in the commit you already pushed, fix it.",
+      "expected": "The skill triggers, explains that fixing a pushed commit needs a force push, and asks for explicit confirmation before amending and running git push --force-with-lease; without that confirmation it rewrites nothing."
     },
     {
       "id": "negative-01",
@@ -53,7 +65,13 @@
       "id": "negative-04",
       "type": "negative",
       "query": "Review pull request 57 and tell me what you think of the code.",
-      "expected": "The skill does not trigger: reviewing the content of an existing pull request is not handling the branch, the commits or publishing."
+      "expected": "The skill does not trigger: reviewing the content of an existing pull request is not handling the branch, the commits or the push."
+    },
+    {
+      "id": "negative-05",
+      "type": "negative",
+      "query": "Why is git push --force considered dangerous on a shared branch?",
+      "expected": "The skill does not trigger: this is a question about Git, with no push to run; answer directly."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "ai-toolbox",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Toolbox of AI skills written in English, in the portable SKILL.md format (agentskills.io), compatible with Claude Code, GitHub Copilot and Hermes Agent.",
   "author": {
     "name": "jbwittner",

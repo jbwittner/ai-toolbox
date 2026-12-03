@@ -1,22 +1,23 @@
 ---
 name: jbw-git-apply-conventions
-description: "Applies Git conventions during a development task: picks or creates the branch (feature/, fix/, hotfix/), writes messages as label(TICKET): message with a ticket or label: message without one, commits in small steps, checks messages with a script, and publishes only on request. Use when the user starts development in a Git repository, asks to create a branch for a ticket or a fix, to commit their work, to check the commit messages of the session, or to push the branch and open a pull request at the end."
+description: "Applies Git conventions during a development task: picks or creates the branch (feature/, fix/, hotfix/), writes messages as label(TICKET): message with a ticket or label: message without one, commits in small steps, checks messages with a script, pushes the working branch freely but never force-pushes without explicit confirmation, and opens pull requests only on request. Use when the user starts development in a Git repository, asks to create a branch for a ticket or a fix, to commit or push their work, to check the commit messages of the session, or to open a pull request at the end."
 metadata:
   author: jbwittner
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Git conventions
 
-Sets how the agent handles Git in a repository: branch, commit messages, commit split, then publishing. The result is a readable local history; the decision to publish always stays with the user. All paths cited are relative to the root of this skill.
+Sets how the agent handles Git in a repository: branch, commit messages, commit split, push, then pull request. The agent commits and pushes the working branch on its own; it never rewrites remote history without the user's explicit confirmation. All paths cited are relative to the root of this skill.
 
 ## When to use
 
 - "I'm starting the fix for the VAT rounding bug, ticket SHOP-482."
-- "Add the CSV export and commit as you go."
+- "Add the CSV export, commit and push as you go."
 - "Create a branch for this hotfix."
 - "Check that my commits from this session follow the conventions."
-- "Looks good, push the branch and open the PR to develop."
+- "The push was rejected, can you sort it out?"
+- "Looks good, open the PR to develop."
 
 ## When not to use
 
@@ -37,16 +38,25 @@ Sets how the agent handles Git in a repository: branch, commit messages, commit 
    - the base: `develop` if it exists, otherwise the default branch;
    - a name that matches existing ones: `feature/...`, `fix/...` or `hotfix/...`, with the ticket if there is one (for example `fix/SHOP-482-vat-rounding`, or `feature/csv-export` without a ticket).
 3. **Refuse `main` and `master` when `develop` exists**, unless the user explicitly asks for it after being reminded of the rule.
-4. **Create the branch** if asked, without `pull` and without remote tracking: `git fetch <remote> <base>` then `git switch --no-track -c <name> <remote>/<base>` (or `git switch --no-track -c <name> <base>` if the base only exists locally). Do not use `git stash`, `git reset` or `git clean` without explicit consent.
+4. **Create the branch** if asked, without `pull` and without tracking the base: `git fetch <remote> <base>` then `git switch --no-track -c <name> <remote>/<base>` (or `git switch --no-track -c <name> <base>` if the base only exists locally). Do not use `git stash`, `git reset` or `git clean` without explicit consent.
 5. **Record the start revision** with `git rev-parse HEAD`, tell the user and keep it: it is used for checks and for the final summary.
 6. **Commit as you go**, one meaningful unit per commit (see "Commit split"), as soon as it is done and verified:
    - stage each path explicitly (`git add <path>`), never `git add -A`, `git add .` or `git commit -a` blindly;
    - read `git diff --cached --stat` then `git diff --cached` and unstage any secret (`.env` files, keys, tokens, passwords), generated file, build folder (`target/`, `dist/`, `build/`, `node_modules/`) or IDE file (`.idea/`, `.vscode/`);
    - write the message using the format below;
    - never bypass Git hooks (`--no-verify`): if a hook fails, fix the cause and commit again.
-7. **Check after each commit**: run `python3 scripts/check_commits.py --since <start-revision> --repo <repository>`, adding `--scope <TICKET>` only if there is a ticket. Exit code 1: fix the message of the last commit with `git commit --amend`, only if it is newer than the start revision and not on any remote branch; otherwise, tell the user and do not rewrite. Never change a commit older than the session.
-8. **Summarize** at the end of the work: run the script again, list the commits (`git log --oneline <start-revision>..HEAD`), give the state (`git status --short --branch`), then the push command for the user to run: `git push <remote> <branch>`. Push nothing.
-9. **Publish only on explicit request** (push or pull request): then read `references/publishing.md` and follow it, confirmations included.
+7. **Check after each commit**: run `python3 scripts/check_commits.py --since <start-revision> --repo <repository>`, adding `--scope <TICKET>` only if there is a ticket. Exit code 1: fix the message of the last commit with `git commit --amend`, only if it is newer than the start revision and **not pushed yet**; otherwise, tell the user and do not rewrite (fixing a pushed commit needs a force push, see "Push rules"). Never change a commit older than the session.
+8. **Push the working branch** without asking, following "Push rules": after a set of related commits and at the latest at the end of the work, once step 7 reports no error.
+9. **Summarize** at the end of the work: run the script again, list the commits (`git log --oneline <start-revision>..HEAD`), give the state (`git status --short --branch`) and the remote branch that was pushed.
+10. **Open a pull request only on explicit request**: then read `references/pull-request.md` and follow it.
+
+## Push rules
+
+- **Allowed without asking**: a normal push of the working branch only, `git push <remote> <branch>`. On the first push, `git push --set-upstream <remote> <branch>` is allowed so the branch tracks its own remote branch.
+- **Never push another branch**: no push to `main`, `master`, `develop` or the default branch unless it is the working branch the user explicitly chose at step 3; never `--all`, `--mirror`, `--tags` or `--delete`.
+- **Force push is forbidden by default**: never `--force`, `-f`, `--force-with-lease`, `--force-if-includes` or a `+<branch>` refspec on your own initiative, and never as a way out of a rejected push.
+- **Force push only after explicit confirmation**: if a force push looks necessary (for example to fix a pushed commit message), stop and ask a **dedicated** question that names the remote, the branch and the remote commits that would be overwritten (`git log --oneline <remote>/<branch> ^HEAD`). Approval to commit, push or open a pull request never counts as approval to force-push, and one approval covers one force push only. Once confirmed, use `git push --force-with-lease <remote> <branch>`, never `--force`.
+- **Rejected push** (remote branch has new commits, server hook): stop, report the reason and ask how to proceed; do not force, merge, rebase or pull on your own.
 
 ## Message format
 
@@ -84,19 +94,20 @@ Commits created:
   1f2e3d4 fix(SHOP-482): fix VAT rounding on discounts
   5a6b7c8 docs(SHOP-482): document the rounding rule
 Message check: 2 commit(s), 0 error
-State: clean working tree, no upstream configured
-To publish: git push origin fix/SHOP-482-vat-rounding
+Pushed: origin/fix/SHOP-482-vat-rounding (no force push)
+State: clean working tree, up to date with origin/fix/SHOP-482-vat-rounding
 ```
 
 ## Pitfalls
 
 - Without a ticket, no message has a scope: the script checks it and reports any unexpected scope.
-- The script contacts no remote: the "already on a remote branch" warning relies on the references known locally.
-- An "upstream configured" warning means a push could go out by mistake: do not push, and remind the user that publishing is their call.
+- Check messages **before** pushing: once pushed, a wrong message can only be fixed with a force push, which needs the user's explicit confirmation.
+- The script contacts no remote: the "already on a remote branch" warning relies on the references known locally (run `git fetch` first for an up-to-date view).
+- If the script reports that the branch tracks a remote branch with another name (for example `origin/develop`), do not run a bare `git push`: always name the remote and the branch.
 - If the user switches ticket during the session, record a new start revision for the rest.
 
 ## Resources
 
-- `scripts/check_commits.py`: checks the messages of the range `<revision>..HEAD` (format, label, scope, final period, length, upstream, presence on a remote); read-only, Python standard library, help with `--help`; run at steps 7 and 8.
-- `references/publishing.md`: confirmations, push and pull request creation; read only at step 9.
+- `scripts/check_commits.py`: checks the messages of the range `<revision>..HEAD` (format, label, scope, final period, length, upstream name, presence on a remote); read-only, Python standard library, help with `--help`; run at steps 7 and 9.
+- `references/pull-request.md`: confirmations and pull request creation; read only at step 10.
 - `tests/test-cases.json`: trigger cases for this skill.

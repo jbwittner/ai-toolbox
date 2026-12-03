@@ -14,6 +14,8 @@ Usage:
 
 Exit code: 0 if everything is valid, 1 if a message is invalid,
 2 on a usage or Git error.
+It also warns when a commit is already pushed (fixing it would need a force push)
+and when the current branch tracks a remote branch with another name.
 Standard library only. No command changes the repository or contacts a remote:
 only the remote references already known locally are read.
 """
@@ -98,7 +100,8 @@ def main():
         names = [name.strip() for name in (remotes or "").splitlines()
                  if name.strip() and "->" not in name]
         if names:
-            warnings.append(f"already on a known remote branch: {', '.join(names)}")
+            warnings.append(f"already pushed ({', '.join(names)}): amending it needs a force push,"
+                            " which needs the user's explicit confirmation")
         status = "ERROR" if errors else ("WARN" if warnings else "OK")
         print(f"{status:6} {sha[:10]} {subject}")
         for detail in errors + warnings:
@@ -106,11 +109,12 @@ def main():
         error_count += len(errors)
         warning_count += len(warnings)
 
-    upstream = git(options.repo, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}",
-                   allow_failure=True)
-    if upstream and upstream.strip():
-        print(f"WARN   the current branch tracks the upstream {upstream.strip()}: do not push,"
-              " publishing is the user's call.")
+    branch = (git(options.repo, "branch", "--show-current", allow_failure=True) or "").strip()
+    upstream = (git(options.repo, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}",
+                    allow_failure=True) or "").strip()
+    if branch and upstream and upstream.split("/", 1)[-1] != branch:
+        print(f"WARN   the branch {branch} tracks {upstream}, a remote branch with another name:"
+              f" never run a bare git push, always name the remote and the branch.")
         warning_count += 1
 
     print(f"\n{len(commits)} commit(s) checked: {error_count} error(s), {warning_count} warning(s).")

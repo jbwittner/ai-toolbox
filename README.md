@@ -45,7 +45,7 @@ Naming convention: `jbw-<domain>-<verb>[-<object>]`, with domain and verb taken 
 
 | Domain | Skill | Role | Typical trigger |
 |---|---|---|---|
-| `git` | [`jbw-git-apply-conventions`](skills/jbw-git-apply-conventions/SKILL.md) | Handles Git during development: branch, `label(TICKET): message` or `label: message` messages, small checked commits, publishing on request. | "I'm starting ticket SHOP-482", "Commit as you go", "Push and open the PR". |
+| `git` | [`jbw-git-apply-conventions`](skills/jbw-git-apply-conventions/SKILL.md) | Handles Git during development: branch, `label(TICKET): message` or `label: message` messages, small checked commits, free push of the working branch, force push only after explicit confirmation, PR on request. | "I'm starting ticket SHOP-482", "Commit and push as you go", "Open the PR". |
 | `skill` | [`jbw-skill-forge`](skills/jbw-skill-forge/SKILL.md) | Meta-skill: forges the plugin skills (naming, writing, tests, strict validation). | "Create a new jbw-... skill", "Check this skill before commit", "My description does not trigger". |
 
 ## Skill dependencies
