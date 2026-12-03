@@ -9,7 +9,7 @@ indent_style = space
 indent_size = 2
 
 [*.md]
-# Deux espaces en fin de ligne = saut de ligne Markdown.
+# Two trailing spaces = Markdown line break.
 trim_trailing_whitespace = false
 
 [*.{mjs,js}]

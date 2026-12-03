@@ -1,0 +1,47 @@
+{
+  "skill": "jbw-skill-forge",
+  "cases": [
+    {
+      "id": "positive-01",
+      "type": "positive",
+      "query": "Add a skill to the plugin that writes commit messages from the diff.",
+      "expected": "The skill triggers, asks the missing scoping questions, proposes a name that follows the convention, for example jbw-git-write-commit, creates SKILL.md and tests/test-cases.json from the template, then runs the validator in strict mode."
+    },
+    {
+      "id": "positive-02",
+      "type": "positive",
+      "query": "My jbw-git-review-pr skill never triggers when I ask for a pull request review, can you take a look?",
+      "expected": "The skill triggers, analyzes the description of jbw-git-review-pr, rewrites it with concrete trigger situations and adds or adjusts the matching test cases."
+    },
+    {
+      "id": "positive-03",
+      "type": "positive",
+      "query": "Before I commit, check that skills/jbw-project-summarize-meeting is compliant.",
+      "expected": "The skill triggers, runs the validator in strict mode on the folder, goes through the manual checklist and reports the items to fix."
+    },
+    {
+      "id": "positive-04",
+      "type": "positive",
+      "query": "Rename jbw-api-doc so it follows the naming convention, everywhere in the repo.",
+      "expected": "The skill triggers, picks the domain and verb from the convention (for example jbw-doc-write-api), renames the folder and the name field together, updates the skill field of the test cases, the README table and the mentions in other skills, then validates again."
+    },
+    {
+      "id": "negative-01",
+      "type": "negative",
+      "query": "Use the jbw-project-summarize-meeting skill to summarize these minutes.",
+      "expected": "The skill does not trigger: the user wants to run an existing business skill, not create or review a skill."
+    },
+    {
+      "id": "negative-02",
+      "type": "negative",
+      "query": "Write an AGENTS.md file for my Spring Boot project.",
+      "expected": "The skill does not trigger: a project instruction file is not a plugin skill."
+    },
+    {
+      "id": "negative-03",
+      "type": "negative",
+      "query": "Which skills should I highlight on my developer resume?",
+      "expected": "The skill does not trigger: \"skills\" in the professional sense, unrelated to agent skills."
+    }
+  ]
+}

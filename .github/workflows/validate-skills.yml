@@ -1,0 +1,102 @@
+name: Validate skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    name: Strict skill validation
+    runs-on: ubuntu-latest
+    steps:
+      # The repository uses SHA-256 hashes: actions/checkout creates a SHA-1 repository
+      # and fails ("couldn't find remote ref"). Fetch manually instead.
+      - name: Fetch the repository (SHA-256 format)
+        env:
+          DEPOT: ${{ github.server_url }}/${{ github.repository }}.git
+          JETON: ${{ github.token }}
+          REF: ${{ github.ref }}
+          SHA: ${{ github.sha }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "$DEPOT"
+          entete="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$JETON" | base64 -w0)"
+          if ! git -c http.extraheader="$entete" fetch --quiet --no-tags --depth=1 origin "$SHA"; then
+            echo "Fetch by hash failed, falling back to $REF"
+            git -c http.extraheader="$entete" fetch --quiet --no-tags --depth=1 origin "$REF"
+          fi
+          git checkout --quiet --detach FETCH_HEAD
+          echo "✔ commit $(git rev-parse HEAD) ($(git rev-parse --show-object-format))"
+
+      - name: No em dash (U+2014)
+        run: |
+          # Pattern written as UTF-8 bytes (E2 80 94) so this file does not contain the character.
+          pattern=$'\xe2\x80\x94'
+          set +e
+          LC_ALL=C git grep -n -I -F "$pattern"
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            echo "✖ em dash (U+2014) forbidden: replace it with \":\", \",\", parentheses or a plain hyphen."
+            exit 1
+          elif [ "$status" -gt 1 ]; then
+            echo "✖ git grep failed (code $status)"
+            exit "$status"
+          fi
+          echo "✔ no em dash"
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: .claude-plugin and .github/plugin manifests are identical
+        run: |
+          diff -u .claude-plugin/plugin.json .github/plugin/plugin.json
+          diff -u .claude-plugin/marketplace.json .github/plugin/marketplace.json
+
+      - name: Manifest name, version and description match
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const plugin = JSON.parse(readFileSync(".claude-plugin/plugin.json", "utf8"));
+            const market = JSON.parse(readFileSync(".claude-plugin/marketplace.json", "utf8"));
+            const entry = (market.plugins ?? []).find((p) => p.name === plugin.name);
+            const issues = [];
+            if (!entry) issues.push(`plugin "${plugin.name}" missing from marketplace.json`);
+            else {
+              if (entry.version !== plugin.version) issues.push(`version: plugins[] ${entry.version} ≠ plugin.json ${plugin.version}`);
+              if (entry.description !== plugin.description) issues.push("description: plugins[] ≠ plugin.json");
+              if (entry.source !== "./") issues.push(`expected source "./", got ${JSON.stringify(entry.source)}`);
+            }
+            if (market.metadata?.version !== plugin.version) issues.push(`version: metadata ${market.metadata?.version} ≠ plugin.json ${plugin.version}`);
+            if (issues.length) { console.error(issues.map((e) => `✖ ${e}`).join("\n")); process.exit(1); }
+            console.log(`✔ manifests match (${plugin.name} ${plugin.version})`);
+          '
+
+      - name: Validate every skill in strict mode
+        run: |
+          shopt -s nullglob
+          dirs=(skills/*/)
+          if [ ${#dirs[@]} -eq 0 ]; then
+            echo "✖ no skill found in skills/"
+            exit 1
+          fi
+          node skills/jbw-skill-forge/scripts/validate_skill.mjs "${dirs[@]}" --strict
+
+      - name: Every skill is listed in the README table
+        run: |
+          status=0
+          for dir in skills/*/; do
+            name=$(basename "$dir")
+            if ! grep -q "\`$name\`" README.md; then
+              echo "✖ $name missing from the README.md skills table"
+              status=1
+            fi
+          done
+          exit $status

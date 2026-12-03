@@ -1,21 +1,21 @@
-# Systèmes d'exploitation
+# Operating systems
 .DS_Store
 Thumbs.db
 
-# Éditeurs
+# Editors
 .idea/
 .vscode/
 *.swp
 *~
 
-# Node (scripts de validation éventuels)
+# Node (validation scripts, if any)
 node_modules/
 npm-debug.log*
 
-# Fichiers locaux d'agents
+# Local agent files
 .claude/settings.local.json
 
-# Divers
+# Misc
 *.log
 .env
 .env.*

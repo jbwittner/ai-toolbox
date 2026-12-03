@@ -1,14 +1,14 @@
 # ai-toolbox
 
-Marketplace contenant un plugin unique, **`ai-toolbox`** : une boîte à outils de *skills* IA rédigés en français, au format `SKILL.md` portable ([norme agentskills.io](https://agentskills.io/specification)).
+Marketplace with a single plugin, **`ai-toolbox`**: a toolbox of AI *skills* written in English, in the portable `SKILL.md` format ([agentskills.io spec](https://agentskills.io/specification)).
 
-Plateformes compatibles :
+Supported platforms:
 
-- **Claude Code** (plugins et marketplaces) ;
-- **GitHub Copilot** (Copilot CLI, VS Code) ;
-- **Hermes Agent** (skills au format agentskills.io).
+- **Claude Code** (plugins and marketplaces);
+- **GitHub Copilot** (Copilot CLI, VS Code);
+- **Hermes Agent** (agentskills.io skills).
 
-> Ce dépôt n'est pas une application : pas de build, pas de dépendance, pas de lanceur de tests global. Les règles du dépôt sont dans [AGENTS.md](AGENTS.md).
+> This repository is not an application: no build, no dependencies, no global test runner. Repository rules are in [AGENTS.md](AGENTS.md).
 
 ## Installation
 
@@ -19,7 +19,7 @@ Plateformes compatibles :
 /plugin install ai-toolbox@ai-toolbox
 ```
 
-Les skills sont alors disponibles sous l'espace de noms du plugin (ex. `ai-toolbox:jbw-skill-forger`).
+Skills are then available under the plugin namespace (e.g. `ai-toolbox:jbw-skill-forge`).
 
 ### GitHub Copilot CLI
 
@@ -31,55 +31,55 @@ copilot plugin marketplace add jbwittner/ai-toolbox
 copilot plugin install ai-toolbox@ai-toolbox
 ```
 
-### GitHub Copilot dans VS Code
+### GitHub Copilot in VS Code
 
-Copier (ou lier) les dossiers de `skills/` voulus dans `.github/skills/` d'un projet, ou dans `~/.copilot/skills/` pour un usage personnel. Voir [les notes Copilot](skills/jbw-skill-forger/references/plateforme-github-copilot.md).
+Copy (or link) the wanted `skills/` folders into `.github/skills/` of a project, or into `~/.copilot/skills/` for personal use. See [the Copilot notes](skills/jbw-skill-forge/references/platform-github-copilot.md).
 
 ### Hermes Agent
 
-Copier (ou lier) les dossiers de `skills/` voulus dans `~/.hermes/skills/`. Voir [les notes Hermes](skills/jbw-skill-forger/references/plateforme-hermes-agent.md).
+Copy (or link) the wanted `skills/` folders into `~/.hermes/skills/`. See [the Hermes notes](skills/jbw-skill-forge/references/platform-hermes-agent.md).
 
 ## Skills
 
-Convention de nommage : `jbw-<domaine>-<verbe>[-<objet>]`, avec domaine et verbe pris dans un [vocabulaire fermé](skills/jbw-skill-forger/references/convention-nommage.json) (ex. `jbw-git-rediger-commit`). Les skills sont regroupés par domaine.
+Naming convention: `jbw-<domain>-<verb>[-<object>]`, with domain and verb taken from a [closed vocabulary](skills/jbw-skill-forge/references/naming-convention.json) (e.g. `jbw-git-write-commit`). Skills are grouped by domain.
 
-| Domaine | Skill | Rôle | Déclenchement typique |
+| Domain | Skill | Role | Typical trigger |
 |---|---|---|---|
-| `git` | [`jbw-git-appliquer-conventions`](skills/jbw-git-appliquer-conventions/SKILL.md) | Encadre Git pendant un développement : branche, messages `label(TICKET): message` ou `label: message`, commits découpés et contrôlés, publication sur demande. | « Je commence le ticket SHOP-482 », « Committe au fur et à mesure », « Pousse et ouvre la PR ». |
-| `skill` | [`jbw-skill-forger`](skills/jbw-skill-forger/SKILL.md) | Méta-skill : forge les skills du plugin (nommage, rédaction, tests, validation stricte). | « Crée un nouveau skill jbw-… », « Vérifie ce skill avant commit », « Ma description ne se déclenche pas ». |
+| `git` | [`jbw-git-apply-conventions`](skills/jbw-git-apply-conventions/SKILL.md) | Handles Git during development: branch, `label(TICKET): message` or `label: message` messages, small checked commits, publishing on request. | "I'm starting ticket SHOP-482", "Commit as you go", "Push and open the PR". |
+| `skill` | [`jbw-skill-forge`](skills/jbw-skill-forge/SKILL.md) | Meta-skill: forges the plugin skills (naming, writing, tests, strict validation). | "Create a new jbw-... skill", "Check this skill before commit", "My description does not trigger". |
 
-## Dépendances entre skills
+## Skill dependencies
 
-Une flèche `A --> B` signifie : « le skill A cite ou s'appuie sur le skill B ».
+An arrow `A --> B` means: "skill A cites or relies on skill B".
 
 ```mermaid
 graph LR
-  forger["jbw-skill-forger"]
-  conventions["jbw-git-appliquer-conventions"]
+  forge["jbw-skill-forge"]
+  conventions["jbw-git-apply-conventions"]
 ```
 
-*Aucune dépendance pour l'instant : chaque skill est autonome. Les skills sont créés avec `jbw-skill-forger`, sans en dépendre à l'exécution.*
+*No dependencies for now: each skill is standalone. Skills are created with `jbw-skill-forge`, without depending on it at run time.*
 
-## Structure du dépôt
+## Repository layout
 
 ```text
-.claude-plugin/                         manifestes Claude Code (plugin.json, marketplace.json)
-.github/plugin/                         manifestes GitHub Copilot (copies identiques)
-.github/workflows/                      CI : validation stricte de chaque skill
-docs/                                   documentation transverse et schémas
-skills/jbw-<domaine>-<verbe>[-<objet>]/ un dossier par skill (SKILL.md + tests/ + ressources)
+.claude-plugin/                         Claude Code manifests (plugin.json, marketplace.json)
+.github/plugin/                         GitHub Copilot manifests (identical copies)
+.github/workflows/                      CI: strict validation of every skill
+docs/                                   cross-cutting documentation and diagrams
+skills/jbw-<domain>-<verb>[-<object>]/  one folder per skill (SKILL.md + tests/ + resources)
 ```
 
-## Contribuer
+## Contributing
 
-1. Créer le skill avec `jbw-skill-forger` (gabarit : `skills/jbw-skill-forger/modeles/modele-SKILL.md`).
-2. Valider depuis la racine du dépôt :
+1. Create the skill with `jbw-skill-forge` (template: `skills/jbw-skill-forge/templates/SKILL-template.md`).
+2. Validate from the repository root:
 
    ```bash
-   node skills/jbw-skill-forger/scripts/verifier_skill.mjs skills/<nom-du-skill> --strict
+   node skills/jbw-skill-forge/scripts/validate_skill.mjs skills/<skill-name> --strict
    ```
 
-3. Dérouler la [checklist manuelle](skills/jbw-skill-forger/references/liste-de-controle.md).
-4. Mettre à jour le tableau des skills et le diagramme de dépendances ci-dessus.
+3. Go through the [manual checklist](skills/jbw-skill-forge/references/checklist.md).
+4. Update the skills table and the dependency diagram above.
 
-Documentation détaillée : [docs/README.md](docs/README.md).
+Detailed documentation: [docs/README.md](docs/README.md).
