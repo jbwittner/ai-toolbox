@@ -15,7 +15,7 @@ If something does not match what the user described (other repository, other tar
 ## 2. Make sure the branch is pushed
 
 - Run `scripts/check_commits.py` on the session range: do not open the pull request while errors remain.
-- If local commits are not pushed yet, push the working branch with a normal push (`git push <remote> <branch>`), as allowed by the "Push rules".
+- If local commits are not pushed yet, push the working branch with a normal push (`git push <remote> <branch>`): asking for a pull request counts as asking for that push (see "Push rules"). If the repository has no remote, say a pull request is not possible and stop.
 - If the push is rejected, stop and report: never force-push to get the pull request through.
 
 ## 3. Create the pull request
