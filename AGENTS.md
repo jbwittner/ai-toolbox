@@ -24,7 +24,7 @@ skills/jbw-<domain>-<verb>[-<object>]/
 - Keep `.claude-plugin/marketplace.json` and `.github/plugin/marketplace.json` **identical**.
 - Name, version and description must match across `plugin.json` and `marketplace.json` (`metadata` and the `plugins[]` entry).
 - Adding, renaming or removing a skill ⇒ update the **skills table** in `README.md`.
-- Any change to references between skills (a skill that cites another one) ⇒ update the **"Skill dependencies"** diagram in `README.md`.
+- A skill that cites or relies on another one declares it in `metadata.depends-on` (comma-separated skill names) ⇒ regenerate `docs/diagrams/skill-dependencies.svg` with `node skills/jbw-skill-forge/scripts/skill_dependencies.mjs --write` (CI checks it is up to date).
 
 ## Skill writing rules
 
@@ -48,7 +48,7 @@ node skills/jbw-skill-forge/scripts/validate_skill.mjs skills/<skill-name> --str
 ```
 
 Then go through the manual checklist (`skills/jbw-skill-forge/references/checklist.md`).
-CI (`.github/workflows/validate-skills.yml`) runs the validator in `--strict` mode on every skill, checks manifest synchronization and rejects any em dash (U+2014).
+CI (`.github/workflows/validate-skills.yml`) runs the validator in `--strict` mode on every skill, checks manifest synchronization, checks that the skill dependency diagram is up to date and rejects any em dash (U+2014).
 
 ## Versioning
 

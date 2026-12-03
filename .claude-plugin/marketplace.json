@@ -2,7 +2,7 @@
   "name": "ai-toolbox",
   "metadata": {
     "description": "Toolbox of AI skills written in English, in the portable SKILL.md format (agentskills.io), compatible with Claude Code, GitHub Copilot and Hermes Agent.",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "owner": {
     "name": "jbwittner"
@@ -12,7 +12,7 @@
       "name": "ai-toolbox",
       "source": "./",
       "description": "Toolbox of AI skills written in English, in the portable SKILL.md format (agentskills.io), compatible with Claude Code, GitHub Copilot and Hermes Agent.",
-      "version": "0.4.0"
+      "version": "0.5.0"
     }
   ]
 }

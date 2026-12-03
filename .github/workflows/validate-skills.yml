@@ -89,6 +89,9 @@ jobs:
           fi
           node skills/jbw-skill-forge/scripts/validate_skill.mjs "${dirs[@]}" --strict
 
+      - name: Skill dependency diagram is up to date
+        run: node skills/jbw-skill-forge/scripts/skill_dependencies.mjs --check
+
       - name: Every skill is listed in the README table
         run: |
           status=0

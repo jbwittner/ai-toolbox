@@ -30,6 +30,16 @@ Checks:
 - `tests/test-cases.json`: present, valid JSON, correct structure, positive and negative cases;
 - no em dash (U+2014) in the skill text files (blocking error, with file and lines).
 
+## Skill dependency diagram
+
+Script: `skills/jbw-skill-forge/scripts/skill_dependencies.mjs` (Node >= 20, no dependencies). It reads `metadata.depends-on` in every `skills/*/SKILL.md` and writes `docs/diagrams/skill-dependencies.svg`.
+
+```bash
+node skills/jbw-skill-forge/scripts/skill_dependencies.mjs (--write | --check) [--root <repo>] [--output <file>]
+```
+
+Exit codes: `0` written or up to date, `1` out of date (`--check`) or dependency cycle, `2` usage or read error.
+
 ## Use by the platforms
 
 | Platform | Entry point | Skill discovery |
@@ -50,3 +60,4 @@ Workflow: `.github/workflows/validate-skills.yml`, on `push` to `main` and on ev
 3. Name, version and description match between `plugin.json` and `marketplace.json`.
 4. `--strict` validation of every `skills/*/` folder.
 5. Every skill is listed in the `README.md` table.
+6. `docs/diagrams/skill-dependencies.svg` is up to date (`skill_dependencies.mjs --check`).

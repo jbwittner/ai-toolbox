@@ -19,6 +19,12 @@ Who produces what, and which platforms consume the plugin.
 
 ![Context diagram](diagrams/context.svg)
 
+### Skill dependencies
+
+Which skill cites or relies on which, generated from `metadata.depends-on` by `skills/jbw-skill-forge/scripts/skill_dependencies.mjs`.
+
+![Skill dependencies](diagrams/skill-dependencies.svg)
+
 ### Functional flow: skill lifecycle
 
 From idea to release, through strict validation and CI.

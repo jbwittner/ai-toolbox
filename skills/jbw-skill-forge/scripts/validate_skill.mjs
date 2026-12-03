@@ -6,7 +6,7 @@
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const STANDARD_KEYS = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
 const MAX_NAME_LENGTH = 64;
@@ -46,7 +46,7 @@ class YamlError extends Error {
   }
 }
 
-function parseYaml(source, offset) {
+export function parseYaml(source, offset) {
   const lines = source.split(/\r?\n/);
   let i = 0;
   const indentOf = (l) => l.match(/^ */)[0].length;
@@ -187,7 +187,7 @@ function parseYaml(source, offset) {
 // Checks
 // ---------------------------------------------------------------------------
 
-function extractFrontMatter(text) {
+export function extractFrontMatter(text) {
   const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/);
   if (lines[0] !== '---') return null;
   const end = lines.indexOf('---', 1);
@@ -383,6 +383,21 @@ function validateSkill(skillDir, convention) {
       }
     }
   }
+  // --- metadata.depends-on: other skills this skill cites or relies on ---------
+  const dependsOn = meta.metadata && typeof meta.metadata === 'object' ? meta.metadata['depends-on'] : undefined;
+  if (dependsOn !== undefined) {
+    if (typeof dependsOn !== 'string') {
+      error('depends-on', 'metadata.depends-on must be a string of comma-separated skill names');
+    } else {
+      for (const dependency of parseDependsOn(dependsOn)) {
+        if (dependency === name) error('depends-on', `"${dependency}" is the skill itself`);
+        else if (!existsSync(path.join(path.dirname(root), dependency, 'SKILL.md'))) {
+          error('depends-on', `"${dependency}" is not a skill of this repository (no ${dependency}/SKILL.md next to this skill)`);
+        }
+      }
+    }
+  }
+
   if (meta['allowed-tools'] !== undefined) {
     warn('allowed-tools', 'experimental field, not portable across platforms: avoid it');
   }
@@ -466,6 +481,10 @@ function validateSkill(skillDir, convention) {
   return findings;
 }
 
+export function parseDependsOn(value) {
+  return value.split(',').map((d) => d.trim()).filter(Boolean);
+}
+
 function checkTestCases(data, name, error, warn) {
   if (typeof data !== 'object' || data === null || Array.isArray(data)) {
     error('tests', 'the root must be an object { "skill": ..., "cases": [ ... ] }');
@@ -521,6 +540,7 @@ Checks:
   - non-empty body, <= ${MAX_BODY_LINES} lines recommended, no platform tool names
   - paths relative to the skill root; cited files exist;
     files in references/ and templates/ are cited
+  - metadata.depends-on, if present: comma-separated names of existing skills
   - tests/test-cases.json present, valid, with >= ${MIN_CASES_PER_TYPE} positive and >= ${MIN_CASES_PER_TYPE} negative cases
   - no em dash (U+2014) in the skill text files (blocking error)
 
@@ -574,4 +594,7 @@ function main(argv) {
   return invalid > 0 ? 1 : 0;
 }
 
-process.exitCode = main(process.argv.slice(2));
+// Run only when called directly, so other scripts can import the helpers above.
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  process.exitCode = main(process.argv.slice(2));
+}

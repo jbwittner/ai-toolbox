@@ -1,0 +1,71 @@
+{
+  "skill": "jbw-arch-generate-diagrams",
+  "cases": [
+    {
+      "id": "positive-01",
+      "type": "positive",
+      "query": "Draw the context diagram and the functional flow of the billing service, based on the code of this branch.",
+      "expected": "The skill triggers, reads references/views/context.md and references/views/functional-flow.md, builds the evidence maps, writes docs/billing-context.svg and docs/billing-functional-flow.svg from the templates in the project's language, and runs scripts/check_svg.py on both."
+    },
+    {
+      "id": "positive-02",
+      "type": "positive",
+      "query": "Our docs are in French: I need a diagram showing what the invoicing module is connected to and what goes in and out.",
+      "expected": "The skill triggers and produces only the context view, in French (xml:lang=\"fr\", file docs/<component>-contexte.svg), with the component as a central black box, real callers and direct systems, exchange families as arrow labels and no API paths or table names."
+    },
+    {
+      "id": "positive-03",
+      "type": "positive",
+      "query": "The import job changed a lot, regenerate the diagrams we have in docs/.",
+      "expected": "The skill triggers, finds the existing diagrams (including older names), regenerates them from the current code instead of patching them, keeps their paths or renames them with git mv, shows the real step order and parallel lanes of the job, and says which files were regenerated."
+    },
+    {
+      "id": "positive-04",
+      "type": "positive",
+      "query": "Show me how the orders module is organized inside: layers, packages, and what depends on what.",
+      "expected": "The skill triggers and produces the software architecture view at module or package level (never classes), from build files, wiring and real imports, with arrows meaning depends on, and flags a layering violation only with file and import as evidence."
+    },
+    {
+      "id": "positive-05",
+      "type": "positive",
+      "query": "Make an infrastructure diagram of this service from the Terraform and the Helm chart, prod environment.",
+      "expected": "The skill triggers and produces the infrastructure view: boundaries as nested groups, entry path left to right, runtime units and managed services, prod values labeled as such, no secret values, account ids or IPs, and unknown sizing marked unknown."
+    },
+    {
+      "id": "positive-06",
+      "type": "positive",
+      "query": "Draw the sequence of the checkout scenario, including what happens when the payment provider times out.",
+      "expected": "The skill triggers and produces docs/<component>-sequence-checkout.svg: participants left to right, messages numbered in the real call order, dashed returns, and the timeout branch in an orange frame, all traced from the code."
+    },
+    {
+      "id": "negative-01",
+      "type": "negative",
+      "query": "Generate a UML class diagram of the domain model.",
+      "expected": "The skill does not trigger: class diagrams are out of scope."
+    },
+    {
+      "id": "negative-02",
+      "type": "negative",
+      "query": "Write a Helm chart to deploy this service on our cluster.",
+      "expected": "The skill does not trigger: the user wants infrastructure code written, not a diagram of the existing infrastructure."
+    },
+    {
+      "id": "negative-03",
+      "type": "negative",
+      "query": "Explain to me in a few paragraphs how the billing service works.",
+      "expected": "The skill does not trigger: the user wants a written explanation, not diagrams."
+    },
+    {
+      "id": "negative-04",
+      "type": "negative",
+      "query": "Change the colors of our company logo SVG to match the new brand.",
+      "expected": "The skill does not trigger: editing an SVG that does not describe a component is unrelated to code-based diagrams."
+    },
+    {
+      "id": "negative-05",
+      "type": "negative",
+      "query": "Draw the entity-relationship diagram of our database schema.",
+      "expected": "The skill does not trigger: entity-relationship diagrams are out of scope."
+    }
+  ]
+}

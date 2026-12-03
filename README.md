@@ -10,6 +10,12 @@ Supported platforms:
 
 > This repository is not an application: no build, no dependencies, no global test runner. Repository rules are in [AGENTS.md](AGENTS.md).
 
+## Overview
+
+Who writes the skills, where they live, and which platforms load them.
+
+![ai-toolbox plugin: context view](docs/diagrams/context.svg)
+
 ## Installation
 
 ### Claude Code
@@ -45,20 +51,21 @@ Naming convention: `jbw-<domain>-<verb>[-<object>]`, with domain and verb taken 
 
 | Domain | Skill | Role | Typical trigger |
 |---|---|---|---|
+| `arch` | [`jbw-arch-generate-diagrams`](skills/jbw-arch-generate-diagrams/SKILL.md) | Generates SVG architecture diagrams of a component from code evidence only, in the project's language: context, functional flow, software architecture, infrastructure, sequence. | "Draw the context diagram of this service", "Make an infrastructure diagram from our Helm charts", "Regenerate the diagrams in docs/". |
 | `git` | [`jbw-git-apply-conventions`](skills/jbw-git-apply-conventions/SKILL.md) | Handles Git during development: branch, `label(TICKET): message` or `label: message` messages, small checked commits, free push of the working branch, force push only after explicit confirmation, PR on request. | "I'm starting ticket SHOP-482", "Commit and push as you go", "Open the PR". |
 | `skill` | [`jbw-skill-forge`](skills/jbw-skill-forge/SKILL.md) | Meta-skill: forges the plugin skills (naming, writing, tests, strict validation). | "Create a new jbw-... skill", "Check this skill before commit", "My description does not trigger". |
 
 ## Skill dependencies
 
-An arrow `A --> B` means: "skill A cites or relies on skill B".
+![Skill dependencies](docs/diagrams/skill-dependencies.svg)
 
-```mermaid
-graph LR
-  forge["jbw-skill-forge"]
-  conventions["jbw-git-apply-conventions"]
+An arrow from A to B means: "skill A cites or relies on skill B". The diagram is generated from the `metadata.depends-on` field of each `SKILL.md`; do not edit it by hand:
+
+```bash
+node skills/jbw-skill-forge/scripts/skill_dependencies.mjs --write
 ```
 
-*No dependencies for now: each skill is standalone. Skills are created with `jbw-skill-forge`, without depending on it at run time.*
+Skills are created with `jbw-skill-forge`, without depending on it at run time.
 
 ## Repository layout
 
@@ -72,6 +79,10 @@ skills/jbw-<domain>-<verb>[-<object>]/  one folder per skill (SKILL.md + tests/ 
 
 ## Contributing
 
+The lifecycle of a skill, from the need to the release:
+
+![Skill lifecycle: functional view](docs/diagrams/functional-flow.svg)
+
 1. Create the skill with `jbw-skill-forge` (template: `skills/jbw-skill-forge/templates/SKILL-template.md`).
 2. Validate from the repository root:
 
@@ -80,6 +91,6 @@ skills/jbw-<domain>-<verb>[-<object>]/  one folder per skill (SKILL.md + tests/ 
    ```
 
 3. Go through the [manual checklist](skills/jbw-skill-forge/references/checklist.md).
-4. Update the skills table and the dependency diagram above.
+4. Update the skills table above, declare dependencies in `metadata.depends-on` and regenerate the dependency diagram (`skill_dependencies.mjs --write`).
 
 Detailed documentation: [docs/README.md](docs/README.md).
