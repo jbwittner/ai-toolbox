@@ -1,0 +1,16 @@
+# Normalisation : fins de ligne LF dans le dépôt, quel que soit l'OS.
+* text=auto eol=lf
+
+*.md    text diff=markdown
+*.json  text
+*.yml   text
+*.yaml  text
+*.mjs   text
+*.js    text
+*.svg   text
+
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.pdf   binary

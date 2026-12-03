@@ -1,0 +1,47 @@
+{
+  "skill": "jbw-atelier-skills",
+  "cas": [
+    {
+      "id": "positif-01",
+      "type": "positif",
+      "requete": "Ajoute un skill au plugin pour générer des messages de commit en français à partir du diff.",
+      "attendu": "Le skill se déclenche, pose les questions de cadrage manquantes, propose le nom jbw-messages-commit (ou équivalent), crée SKILL.md et tests/cas-de-test.json depuis le gabarit, puis lance le validateur en mode strict."
+    },
+    {
+      "id": "positif-02",
+      "type": "positif",
+      "requete": "Mon skill jbw-revue-pr ne se déclenche jamais quand je demande une relecture de pull request, tu peux regarder ?",
+      "attendu": "Le skill se déclenche, analyse la description de jbw-revue-pr, la réécrit avec des situations de déclenchement concrètes et ajoute ou ajuste les cas de test correspondants."
+    },
+    {
+      "id": "positif-03",
+      "type": "positif",
+      "requete": "Avant que je committe, vérifie que skills/jbw-synthese-reunion est conforme.",
+      "attendu": "Le skill se déclenche, exécute le validateur en mode strict sur le dossier, déroule la checklist manuelle et rend compte des points à corriger."
+    },
+    {
+      "id": "positif-04",
+      "type": "positif",
+      "requete": "Renomme jbw-doc-api en jbw-documentation-api partout.",
+      "attendu": "Le skill se déclenche, renomme le dossier et le champ name ensemble, met à jour le champ skill des cas de test, le tableau du README et les mentions dans les autres skills, puis revalide."
+    },
+    {
+      "id": "negatif-01",
+      "type": "negatif",
+      "requete": "Utilise le skill jbw-synthese-reunion pour résumer ce compte rendu.",
+      "attendu": "Le skill ne se déclenche pas : l'utilisateur veut exécuter un skill métier existant, pas créer ou réviser un skill."
+    },
+    {
+      "id": "negatif-02",
+      "type": "negatif",
+      "requete": "Écris un fichier AGENTS.md pour mon projet Spring Boot.",
+      "attendu": "Le skill ne se déclenche pas : un fichier d'instructions de projet n'est pas un skill du plugin."
+    },
+    {
+      "id": "negatif-03",
+      "type": "negatif",
+      "requete": "Quelles compétences dois-je mettre en avant sur mon CV de développeur ?",
+      "attendu": "Le skill ne se déclenche pas : « compétences » au sens professionnel, sans rapport avec les skills d'agent."
+    }
+  ]
+}

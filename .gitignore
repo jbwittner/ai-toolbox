@@ -1,0 +1,21 @@
+# Systèmes d'exploitation
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.idea/
+.vscode/
+*.swp
+*~
+
+# Node (scripts de validation éventuels)
+node_modules/
+npm-debug.log*
+
+# Fichiers locaux d'agents
+.claude/settings.local.json
+
+# Divers
+*.log
+.env
+.env.*

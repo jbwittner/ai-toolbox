@@ -1,0 +1,50 @@
+# Interfaces
+
+## Validateur en ligne de commande
+
+Script : `skills/jbw-atelier-skills/scripts/verifier_skill.mjs` (Node ≥ 20, aucune dépendance).
+
+```bash
+node skills/jbw-atelier-skills/scripts/verifier_skill.mjs <dossier-skill>... [--strict] [--prefixe <préfixe>]
+```
+
+| Option | Effet |
+|---|---|
+| `<dossier-skill>...` | Un ou plusieurs dossiers de skill (ex. `skills/*/`). |
+| `--strict` | Les avertissements deviennent bloquants. Mode utilisé par la CI. |
+| `--prefixe <p>` | Préfixe attendu des noms. Par défaut : déduit du dossier du validateur (`jbw-atelier-skills` → `jbw-`). |
+| `--aide`, `-h` | Affiche l'aide. |
+
+Codes de sortie : `0` conforme, `1` au moins un skill non conforme, `2` mauvaise utilisation.
+
+Contrôles effectués :
+
+- présence de `SKILL.md` et d'un front matter YAML valide (sous-ensemble YAML : tables, listes simples, scalaires, blocs `|` et `>`) ;
+- clés limitées à la norme agentskills.io (les autres doivent aller sous `metadata`) ;
+- `name` : format, longueur, égalité avec le dossier, préfixe ;
+- `description` : présence, longueur, absence de chevrons, formulation de déclenchement (« À utiliser quand… »), termes vagues ;
+- corps non vide, longueur raisonnable ;
+- fichiers cités (liens Markdown et chemins `references/…`, `modeles/…`, `scripts/…`, `tests/…`, `assets/…`) existants ;
+- fichiers de `references/` et `modeles/` effectivement cités ;
+- chemins absolus ou relatifs à la racine du dépôt ; noms d'outils propres à une plateforme ;
+- `tests/cas-de-test.json` : présent, JSON valide, structure conforme, cas positifs et négatifs.
+
+## Consommation par les plateformes
+
+| Plateforme | Point d'entrée | Découverte des skills |
+|---|---|---|
+| Claude Code | `.claude-plugin/marketplace.json` puis `.claude-plugin/plugin.json` | Dossier `skills/` à la racine du plugin. |
+| GitHub Copilot CLI | `.github/plugin/marketplace.json` puis `.github/plugin/plugin.json` | Dossier `skills/` à la racine du plugin. |
+| Copilot dans VS Code | Dossiers de skills copiés dans `.github/skills/` ou `~/.copilot/skills/` | `SKILL.md` de chaque dossier. |
+| Hermes Agent | Dossiers de skills copiés dans `~/.hermes/skills/` | `SKILL.md` de chaque dossier. |
+
+Toutes chargent d'abord `name` et `description` (pour décider du déclenchement), puis le corps de `SKILL.md`, puis les fichiers annexes à la demande (divulgation progressive).
+
+## Intégration continue
+
+Workflow : `.github/workflows/verifier-skills.yml`, sur `push` vers `main` et sur chaque pull request.
+
+1. Copies `.claude-plugin/` ↔ `.github/plugin/` identiques.
+2. Cohérence nom / version / description entre `plugin.json` et `marketplace.json`.
+3. Validation `--strict` de chaque dossier `skills/*/`.
+4. Chaque skill est mentionné dans le tableau du `README.md`.
