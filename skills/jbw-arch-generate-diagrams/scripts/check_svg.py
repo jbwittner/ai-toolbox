@@ -13,12 +13,12 @@ Errors (exit code 1):
   - missing or empty <title> / <desc>, or not referenced by aria-labelledby
   - duplicate id, or a url(#id) / href="#id" reference to an unknown id
   - marker without markerUnits="userSpaceOnUse"
-  - <script>, <foreignObject>, external reference (http, https, //) or @import
+  - <script>, <foreignObject>, @import, or any href or style url() other than #id or data:
   - leftover [[...]] placeholder (unless --allow-placeholders)
 Warnings (reported, exit code unchanged):
   - missing role="img" on the root
-  - width outside 1400 to 1600
-  - font size below 16
+  - width outside 1400 to 1600, or not in pixels
+  - font size below 16 (attribute or style, in px; em and % are not checked)
 
 Exit code: 0 if every file passes, 1 if a file has an error, 2 on a usage error.
 Standard library only. Reads the files and changes nothing.
@@ -33,6 +33,8 @@ XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
 URL_REF = re.compile(r"url\(\s*#([^)\s]+)\s*\)")
 EXTERNAL = re.compile(r"(https?:)?//", re.IGNORECASE)
+STYLE_URL = re.compile(r"url\(\s*['\"]?([^'\")\s]+)", re.IGNORECASE)
+STYLE_FONT_SIZE = re.compile(r"font-size\s*:\s*([0-9.]+)(px)?\s*(;|$)", re.IGNORECASE)
 PLACEHOLDER = re.compile(r"\[\[[^\]]*\]\]")
 MIN_WIDTH, MAX_WIDTH = 1400, 1600
 MIN_FONT_SIZE = 16
@@ -44,8 +46,8 @@ def local(tag):
 
 
 def number(value):
-    """Return the leading number of an attribute value, or None."""
-    match = re.match(r"\s*([0-9.]+)", value or "")
+    """Return the number of a plain or px attribute value, or None for other units (em, %)."""
+    match = re.fullmatch(r"\s*([0-9.]+)\s*(px)?\s*", value or "")
     return float(match.group(1)) if match else None
 
 
@@ -64,7 +66,9 @@ def check_file(path, lang, allow_placeholders):
         if not root.get(attribute):
             errors.append(f"missing {attribute} on the root")
     width = number(root.get("width"))
-    if width is not None and not MIN_WIDTH <= width <= MAX_WIDTH:
+    if root.get("width") and width is None:
+        warnings.append(f"width \"{root.get('width')}\" is not in pixels")
+    elif width is not None and not MIN_WIDTH <= width <= MAX_WIDTH:
         warnings.append(f"width is {width:g}, recommended {MIN_WIDTH} to {MAX_WIDTH}")
 
     root_lang = root.get(XML_LANG)
@@ -104,8 +108,17 @@ def check_file(path, lang, allow_placeholders):
             if key in ("href", XLINK_HREF):
                 if value.startswith("#"):
                     references.append(value[1:])
-                elif EXTERNAL.match(value):
-                    errors.append(f"external reference \"{value}\"")
+                elif not value.startswith("data:"):
+                    errors.append(f"reference \"{value}\" is not allowed: only #id or data: (no local, file, remote or javascript link)")
+            if key == "style":
+                for target in STYLE_URL.findall(value):
+                    if target.startswith("#"):
+                        references.append(target[1:])
+                    elif not target.startswith("data:"):
+                        errors.append(f"style loads \"{target}\": only #id or data: are allowed")
+                for size in STYLE_FONT_SIZE.findall(value):
+                    if float(size[0]) < MIN_FONT_SIZE:
+                        warnings.append(f"font-size {size[0]} in a style attribute is below {MIN_FONT_SIZE}")
             if not allow_placeholders and PLACEHOLDER.search(value):
                 errors.append(f"placeholder left in attribute {local(key)}: \"{value}\"")
         if not allow_placeholders:
