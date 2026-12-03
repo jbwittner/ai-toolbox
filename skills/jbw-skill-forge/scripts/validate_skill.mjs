@@ -5,6 +5,7 @@
 // Usage: node validate_skill.mjs <skill-dir>... [--strict] [--convention <file>]
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -152,7 +153,7 @@ export function parseYaml(source, offset) {
       if (/^\s*\t/.test(l) || /^ *\t/.test(l)) throw new YamlError('tab characters are not allowed in indentation', lineNo());
       const ind = indentOf(l);
       if (ind < indent) break;
-      if (ind > indent) throw new YamlError('unexpected indentation', lineNo());
+      if (ind > indent) throw new YamlError('unexpected indentation (for a multi-line value, quote it or use a ">" block)', lineNo());
       const m = l.slice(ind).match(/^([A-Za-z0-9_][\w.-]*|"[^"]+"|'[^']+')\s*:(?:\s+(.*))?$/);
       if (!m) throw new YamlError(`unrecognized line: "${l.trim()}"`, lineNo());
       const key = m[1].replace(/^["']|["']$/g, '');
@@ -221,7 +222,9 @@ function citedPaths(body) {
   }
   for (const link of markdownLinks(body)) {
     if (/^[a-z][a-z0-9+.-]*:/i.test(link) || link.startsWith('#') || hasPlaceholder(link)) continue;
-    paths.add(decodeURI(link.split('#')[0]).replace(/^\.\//, ''));
+    let decoded;
+    try { decoded = decodeURI(link.split('#')[0]); } catch { decoded = link.split('#')[0]; }
+    paths.add(decoded.replace(/^\.\//, ''));
   }
   paths.delete('');
   return [...paths];
@@ -528,7 +531,8 @@ Usage:
 Options:
   --strict              warnings become blocking (CI mode)
   --convention <f>      naming convention file
-                        (default: references/naming-convention.json of the skill that contains this script)
+                        (default: skills/jbw-skill-forge/references/naming-convention.json of the
+                        current Git working copy, else the one next to this script)
   --help, -h            show this help
 
 Checks:
@@ -546,14 +550,25 @@ Checks:
 
 Exit codes: 0 valid, 1 invalid, 2 usage error.`;
 
-const DEFAULT_CONVENTION = path.resolve(
+const SCRIPT_CONVENTION = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)), '..', 'references', 'naming-convention.json',
 );
+
+// Prefer the convention of the working copy the command runs in (where a new term may have
+// just been added), and fall back to the copy next to this script (installed plugin).
+function defaultConvention() {
+  const top = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' });
+  if (top.status === 0) {
+    const local = path.join(top.stdout.trim(), 'skills', 'jbw-skill-forge', 'references', 'naming-convention.json');
+    if (existsSync(local)) return local;
+  }
+  return SCRIPT_CONVENTION;
+}
 
 function main(argv) {
   const dirs = [];
   let strict = false;
-  let conventionFile = DEFAULT_CONVENTION;
+  let conventionFile = null;
   for (let k = 0; k < argv.length; k++) {
     const a = argv[k];
     if (a === '--strict') strict = true;
@@ -569,7 +584,7 @@ function main(argv) {
 
   let convention;
   try {
-    convention = loadConvention(conventionFile);
+    convention = loadConvention(conventionFile ?? defaultConvention());
   } catch (e) {
     console.error(`✖ ${e.message}`);
     return 2;
