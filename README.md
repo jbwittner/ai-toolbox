@@ -52,8 +52,8 @@ Naming convention: `jbw-<domain>-<verb>[-<object>]`, with domain and verb taken 
 | Domain | Skill | Role | Typical trigger |
 |---|---|---|---|
 | `arch` | [`jbw-arch-generate-diagrams`](skills/jbw-arch-generate-diagrams/SKILL.md) | Generates SVG architecture diagrams of a component from code evidence only, in the project's language: context, functional flow, software architecture, infrastructure, sequence. | "Draw the context diagram of this service", "Make an infrastructure diagram from our Helm charts", "Regenerate the diagrams in docs/". |
-| `git` | [`jbw-git-apply-conventions`](skills/jbw-git-apply-conventions/SKILL.md) | Handles Git during development: branch, `label(TICKET): message` or `label: message` messages, small checked commits, free push of the working branch, force push only after explicit confirmation, PR on request. | "I'm starting ticket SHOP-482", "Commit and push as you go", "Open the PR". |
-| `skill` | [`jbw-skill-forge`](skills/jbw-skill-forge/SKILL.md) | Meta-skill: forges the plugin skills (naming, writing, tests, strict validation). | "Create a new jbw-... skill", "Check this skill before commit", "My description does not trigger". |
+| `git` | [`jbw-git-apply-conventions`](skills/jbw-git-apply-conventions/SKILL.md) | Handles Git during development: branch, `label(TICKET): message` or `label: message` messages, small checked commits, push only on request, force push only after explicit confirmation, PR on request. | "Create the branch for ticket SHOP-482", "Commit and push as you go", "Open the PR". |
+| `skill` | [`jbw-skill-forge`](skills/jbw-skill-forge/SKILL.md) | Meta-skill: forges the jbw- skills of this repository (naming, writing, tests, strict validation, dependency diagram); review requests get a report only. | "Create a new jbw-... skill", "Check this skill before commit", "My description does not trigger". |
 
 ## Skill dependencies
 
