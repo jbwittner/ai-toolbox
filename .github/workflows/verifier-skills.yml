@@ -14,8 +14,24 @@ jobs:
     name: Validation stricte des skills
     runs-on: ubuntu-latest
     steps:
-      - name: Récupérer le dépôt
-        uses: actions/checkout@v5
+      # Le dépôt utilise des empreintes SHA-256 : actions/checkout initialise un dépôt SHA-1
+      # et échoue (« couldn't find remote ref »). Récupération manuelle à la place.
+      - name: Récupérer le dépôt (format SHA-256)
+        env:
+          DEPOT: ${{ github.server_url }}/${{ github.repository }}.git
+          JETON: ${{ github.token }}
+          REF: ${{ github.ref }}
+          SHA: ${{ github.sha }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "$DEPOT"
+          entete="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$JETON" | base64 -w0)"
+          if ! git -c http.extraheader="$entete" fetch --quiet --no-tags --depth=1 origin "$SHA"; then
+            echo "Récupération par empreinte impossible, repli sur $REF"
+            git -c http.extraheader="$entete" fetch --quiet --no-tags --depth=1 origin "$REF"
+          fi
+          git checkout --quiet --detach FETCH_HEAD
+          echo "✔ commit $(git rev-parse HEAD) ($(git rev-parse --show-object-format))"
 
       - name: Aucun tiret cadratin (U+2014)
         run: |

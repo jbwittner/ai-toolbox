@@ -29,3 +29,9 @@
 - SemVer, version initiale `0.1.0`.
 - La version est portée par les quatre manifestes (`plugin.json` et `marketplace.json`, dans `.claude-plugin/` et `.github/plugin/`) ; la CI vérifie leur cohérence.
 - `metadata.version` d'un skill est indicatif et suit sa propre évolution.
+
+## Format des objets Git : SHA-256
+
+- Le dépôt utilise des empreintes **SHA-256** (`git rev-parse --show-object-format` renvoie `sha256`).
+- `actions/checkout` crée un dépôt SHA-1 et ne peut pas récupérer ces commits (« couldn't find remote ref »). La CI récupère donc le dépôt elle-même : `git init --object-format=sha256`, puis récupération du commit exact du run avec le jeton du workflow (repli sur la ref si besoin).
+- Toute nouvelle action qui lit l'historique Git doit être vérifiée sur ce point avant d'être ajoutée.
