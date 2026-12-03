@@ -1,0 +1,41 @@
+{
+  "skill": "jbw-infra-generate-app",
+  "cases": [
+    {
+      "id": "positive-01",
+      "type": "positive",
+      "query": "Deploy Uptime Kuma on the worker cluster, exposed on the LAN gateway, with a 2Gi volume.",
+      "expected": "The skill triggers, reads the repository's conventions, picks the closest existing application as a model, asks only for the missing inputs (pinned image tag), shows the plan of files and waits for a go, then generates the files, updates the inventory and relays, runs the jbw-infra-check-gitops check and reports manual actions; nothing is applied to a cluster."
+    },
+    {
+      "id": "positive-02",
+      "type": "positive",
+      "query": "Add a new app invoices with its own Postgres and nightly backups to GCS, like filon.",
+      "expected": "The skill triggers, uses filon as the model, generates the database, object store and schedule with names and paths for invoices (none of filon's left), declares secrets by key names only, and lists the bucket folder to create in the other repository as a manual action."
+    },
+    {
+      "id": "positive-03",
+      "type": "positive",
+      "query": "Onboard ghcr.io/me/tool:1.4.2 in the GitOps repo, no exposure, it needs one secret API_KEY.",
+      "expected": "The skill triggers, creates the application without route, with a secret object of the repository's mechanism holding the key API_KEY and no value, and tells the user to create the value in the secret store."
+    },
+    {
+      "id": "negative-01",
+      "type": "negative",
+      "query": "Check that my new invoices app follows the repo conventions before I merge.",
+      "expected": "The skill does not trigger: checking an existing change belongs to jbw-infra-check-gitops."
+    },
+    {
+      "id": "negative-02",
+      "type": "negative",
+      "query": "The invoices pod is stuck in Pending since the merge, find out why.",
+      "expected": "The skill does not trigger: diagnosing a live failure belongs to jbw-infra-diagnose-argocd."
+    },
+    {
+      "id": "negative-03",
+      "type": "negative",
+      "query": "Write the Terraform for a new GCS bucket for backups.",
+      "expected": "The skill does not trigger: infrastructure code outside the GitOps repository is out of scope."
+    }
+  ]
+}
