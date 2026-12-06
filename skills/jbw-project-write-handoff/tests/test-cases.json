@@ -1,0 +1,41 @@
+{
+  "skill": "jbw-project-write-handoff",
+  "cases": [
+    {
+      "id": "positive-01",
+      "type": "positive",
+      "query": "fais un handoff, je reprends demain matin sur le cache Redis",
+      "expected": "The skill triggers, checks git status and recent commits, writes a handoff file of at most 60 lines under ~/.agent-handoffs/ focused on the Redis cache work, with no secret value, and gives the absolute path and the resume line."
+    },
+    {
+      "id": "positive-02",
+      "type": "positive",
+      "query": "I'm going to clear the context, write down what the next session needs to finish the migration.",
+      "expected": "The skill triggers, writes the handoff with Goal, State, Open (next action first, pending questions), Decisions, Background work and Skills to load, and tells the user to start a new session and paste the resume line."
+    },
+    {
+      "id": "positive-03",
+      "type": "positive",
+      "query": "Read ~/.agent-handoffs/2026-12-06-1730-store-memory.md and continue.",
+      "expected": "The skill triggers in resume mode, reads the file, checks the branch, git status and listed pull requests, reports differences, then starts the first item of Open without reopening the listed decisions."
+    },
+    {
+      "id": "negative-01",
+      "type": "negative",
+      "query": "Résume la réunion d'équipe d'hier à partir de ces notes.",
+      "expected": "The skill does not trigger: meeting minutes are written for people, not to resume an agent session."
+    },
+    {
+      "id": "negative-02",
+      "type": "negative",
+      "query": "Write the description of the pull request for this branch.",
+      "expected": "The skill does not trigger: a pull request description follows jbw-git-apply-conventions."
+    },
+    {
+      "id": "negative-03",
+      "type": "negative",
+      "query": "Summarize what changed in this diff for me.",
+      "expected": "The skill does not trigger: summarizing a given diff is not a session handoff."
+    }
+  ]
+}
