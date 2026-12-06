@@ -1,9 +1,9 @@
 ---
 name: jbw-arch-generate-diagrams
-description: Generates editable SVG architecture diagrams of a component from the code of the current branch, backed by evidence and written in the project's language, with five views (system context, functional flow, software architecture, infrastructure, sequence of one scenario). Use when the user asks for a context, functional, architecture, infrastructure, deployment or sequence diagram of a service or module, wants a picture of what a component talks to, how it is built or where it runs, or asks to regenerate existing diagrams under docs/ after code changes.
+description: Generates editable SVG architecture diagrams of a component from the code of the current branch, backed by evidence and written in the project's language, with five views (system context, functional flow, software architecture, infrastructure, sequence of one scenario). Use when the user asks for a context, functional, architecture, infrastructure, deployment or sequence diagram of a service or module, wants a picture of what a component talks to, how it is built or where it runs, or asks to regenerate existing diagrams under docs/ after code changes. Not for UML class or entity-relationship diagrams, Mermaid or PlantUML output, or a target architecture with no code yet.
 metadata:
   author: jbwittner
-  version: "0.2.0"
+  version: "0.2.1"
   depends-on: "jbw-git-apply-conventions"
 ---
 

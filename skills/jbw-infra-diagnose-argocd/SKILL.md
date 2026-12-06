@@ -1,9 +1,9 @@
 ---
 name: jbw-infra-diagnose-argocd
-description: Diagnoses why an ArgoCD application is out of sync, degraded, failing to sync or why its pods do not start, using read-only kubectl and argocd commands, traces the cause to the manifest in the GitOps repository, and proposes a fix in Git without applying it. Use when the user reports an ArgoCD app OutOfSync, Degraded, Progressing forever or with a sync error, a pod in CrashLoopBackOff, ImagePullBackOff or Pending, an ExternalSecret, certificate or route not ready, or a service unreachable after a GitOps change.
+description: Diagnoses why an ArgoCD application is out of sync, degraded, failing to sync or why its pods do not start, using read-only kubectl and argocd commands, traces the cause to the manifest in the GitOps repository, and proposes a fix in Git without applying it. Use when the user reports an ArgoCD app OutOfSync, Degraded, Progressing forever or with a sync error, a pod in CrashLoopBackOff, ImagePullBackOff or Pending, an ExternalSecret, certificate or route not ready, or a service unreachable after a GitOps change. Not for a pre-merge check (jbw-infra-check-gitops), creating an application (jbw-infra-generate-app), or node and cluster bootstrap failures.
 metadata:
   author: jbwittner
-  version: "0.1.0"
+  version: "0.1.1"
   depends-on: "jbw-infra-check-gitops, jbw-git-apply-conventions"
 ---
 

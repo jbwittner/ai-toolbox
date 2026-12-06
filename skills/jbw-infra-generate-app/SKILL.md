@@ -1,9 +1,9 @@
 ---
 name: jbw-infra-generate-app
-description: "Generates a new application in an ArgoCD GitOps repository by following the pattern of the closest existing application: ArgoCD Application, namespace, workload, service, route, secrets through the repository's mechanism, optional database, volumes and backups, monitoring, inventory and docs, then checks the result. Use when the user asks to add, deploy or onboard a new application or service in their GitOps repository, for example: deploy this image on the worker cluster, or add a Postgres-backed app."
+description: "Generates a new application in an ArgoCD GitOps repository by following the pattern of the closest existing application: ArgoCD Application, namespace, workload, service, route, secrets through the repository's mechanism, optional database, volumes and backups, monitoring, inventory and docs, then checks the result. Use when the user asks to add, deploy or onboard a new application or service in their GitOps repository, for example: deploy this image on the worker cluster, or add a Postgres-backed app. Not for checking an existing change (jbw-infra-check-gitops), a live failure (jbw-infra-diagnose-argocd), or cluster bootstrap."
 metadata:
   author: jbwittner
-  version: "0.1.0"
+  version: "0.1.1"
   depends-on: "jbw-infra-check-gitops, jbw-git-apply-conventions"
 ---
 

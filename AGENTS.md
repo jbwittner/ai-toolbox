@@ -31,13 +31,14 @@ skills/jbw-<domain>-<verb>[-<object>]/
 The full rules are in `skills/jbw-skill-forge/SKILL.md`; the template is `skills/jbw-skill-forge/templates/SKILL-template.md` and the checklist is `skills/jbw-skill-forge/references/checklist.md`. In short:
 
 - `name` = folder name, in the `jbw-<domain>-<verb>[-<object>]` format: domain and verb taken from `skills/jbw-skill-forge/references/naming-convention.json` (closed list, enforced by the validator), object optional. Adding a domain or a verb = edit this file and mention it in the pull request.
-- Everything in English, in plain technical English (short sentences, common words). Commit messages too.
+- Everything in English, in plain technical English (short sentences, common words). Commit messages too. One exception: quoted user phrasings in a `description` and the `query` of test cases stay in the language users type them in.
 - No em dash (U+2014) in any repository file: use ":", ",", parentheses or a plain hyphen (checked by the validator for skills, and by CI for the whole repository).
 - Front matter limited to standard keys (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`); any non-standard key goes **under `metadata`**.
-- `description`: says **what the skill does** **and** gives **concrete trigger situations** ("Use when...").
+- `description`: says **what the skill does**, gives **concrete trigger situations** ("Use when...") and ends with the **near misses** ("Not for...", with the sibling skill in parentheses); it says when to use the skill, not how.
 - No platform-specific tool names in mandatory steps: describe the action ("read the file", "run the command"), not the tool.
 - Paths cited in a skill: **relative to the skill root** (`references/...`, `scripts/...`).
-- `tests/test-cases.json`: realistic **positive** cases (the skill must trigger) and **negative** cases (it must not).
+- `tests/test-cases.json`: realistic **positive** cases (the skill must trigger) and **negative** cases (it must not); each case must fail with a weaker or broader description.
+- Scripts exit 0 (clean), 1 (findings) or 2 (no verdict: usage error, missing or incomplete input).
 
 ## Validation
 

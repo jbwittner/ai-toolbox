@@ -1,9 +1,9 @@
 ---
 name: jbw-skill-forge
-description: Forges the jbw- skills of the ai-toolbox plugin repository end to end (domain-verb naming, portable agentskills.io SKILL.md, test cases, strict validation, dependency diagram). Use when, in the ai-toolbox repository, the user wants to add a new jbw- skill, rename or restructure a jbw- skill, fix a jbw- skill description that does not trigger at the right time, or check a jbw- skill before committing it.
+description: Forges the jbw- skills of the ai-toolbox plugin repository end to end (domain-verb naming, portable agentskills.io SKILL.md, test cases, strict validation, dependency diagram). Use when, in the ai-toolbox repository, the user wants to add a new jbw- skill, rename or restructure a jbw- skill, fix a jbw- skill description that does not trigger at the right time, or check a jbw- skill before committing it. Not for skills of another repository, project instruction files such as AGENTS.md, or running an existing skill for its own task.
 metadata:
   author: jbwittner
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Skill forge
@@ -29,7 +29,7 @@ Meta-skill of the `ai-toolbox` plugin (domain `skill`, verb `forge`): it sets th
 2. **Name it** following the convention below: pick the domain, then the verb, from `references/naming-convention.json`; add an object if the verb alone is ambiguous. The folder name equals `name`. Check that no existing skill already covers the need. If no domain or verb fits, propose a new term with its definition to the user and, once agreed, add it to the convention file.
 3. **Create the tree** in the repository `skills/<name>/`: `SKILL.md` and `tests/test-cases.json` (mandatory), then `references/`, `templates/`, `scripts/` only if they are useful.
 4. **Write `SKILL.md`** from the template `templates/SKILL-template.md`, following the writing rules below.
-5. **Write the test cases** in `tests/test-cases.json` using the format described in `references/checklist.md`: at least two positive and two negative realistic cases, the negative ones being **close** requests (same vocabulary, different intent).
+5. **Write the test cases** in `tests/test-cases.json` using the format described in `references/checklist.md`: at least two positive and two negative realistic cases, the negative ones being **close** requests (same vocabulary, different intent). Each case must discriminate: a weaker or broader description would fail it. A case that every version of the skill passes proves nothing. If users write their requests in another language than English, add at least one positive case in that language.
 6. **Validate automatically**: run the script `scripts/validate_skill.mjs` with Node on the skill folder, with the `--strict` option, from the root of the ai-toolbox working copy (not from an installed copy of the plugin): `node skills/jbw-skill-forge/scripts/validate_skill.mjs <skill-folder> --strict`. Fix until the result is valid.
 7. **Go through the manual checklist** in `references/checklist.md` and fix every unmet item.
 8. **Update the repository**: skill row in the skills table of the root `README.md`; if the skill follows another skill during its steps, list it in `metadata.depends-on` (comma-separated names) and regenerate the dependency diagram from the repository root with `node skills/jbw-skill-forge/scripts/skill_dependencies.mjs --write`; version in the four plugin manifests if the change is to be released.
@@ -39,6 +39,7 @@ Other requests:
 
 - **Check or review** a skill ("is it compliant?", "review this skill"): run steps 6 and 7 and report the findings only; change files only if the user asks, then apply steps 4 to 9 to those changes.
 - **Revise** a skill (rewrite a description, add a step): apply steps 4 to 9 to that skill.
+- **Fix a triggering problem** (the skill did not load, or loaded for the wrong request): ask for the exact request that was typed, put that phrasing (or its key words) in the description, and add it as a test case, positive or negative. Real requests beat imagined ones. Fix the description in the repository, never with a personal memory or a project note.
 - **Rename** a skill: rename the folder and `name` together, update `skill` in the test cases, the `README.md`, every `metadata.depends-on` and every mention in other skills, then regenerate the dependency diagram.
 
 ## Naming convention
@@ -72,7 +73,7 @@ Examples: `jbw-skill-forge`, `jbw-git-apply-conventions`, `jbw-git-write-commit`
 
 ### Language
 
-- Everything in English: front matter values, body, references, templates, test cases, script messages.
+- Everything in English: front matter values, body, references, templates, test cases, script messages. One exception: quoted user phrasings in the description and the `query` of test cases stay in the language users type them in.
 - Use plain technical English: short sentences, common words, one idea per sentence, no idioms.
 - No em dash (U+2014): use ":", ",", parentheses or a plain hyphen. The validator and the repository CI reject it.
 
@@ -82,6 +83,9 @@ It is the only text the agent reads to decide whether to load the skill. It must
 
 - start with **what the skill does** (action verb + object + result);
 - give **concrete trigger situations**, introduced by "Use when...": real user phrasings, file types, domain keywords;
+- end with the **near misses**, introduced by "Not for...": close requests that must not load the skill, each with the sibling skill that handles it in parentheses when there is one (for example "Not for a pre-merge check (jbw-infra-check-gitops)"). This is what separates skills of the same domain; the validator warns when it is missing;
+- keep quoted user phrasings in the **language they are typed in** (for example a French request between quotes): translating them weakens matching. Everything else in the description stays in English;
+- describe **when**, not **how**: no summary of the steps, or the agent may follow the summary instead of the body;
 - avoid vague terms ("various", "general help", "etc.") and fuzzy promises;
 - stay in the third person, without "I", "you" or "we".
 
@@ -91,7 +95,11 @@ It is the only text the agent reads to decide whether to load the skill. It must
 - Mandatory steps are **imperative and verifiable**, without platform-specific tool names: describe the action ("read the file", "run the command", "ask the user") and let the agent pick its tool. Platform specifics go in `references/`.
 - Aim for under 500 lines; move details to `references/` (progressive disclosure) and say **when** to read each file.
 - Paths cited **relative to the skill root**, with no absolute path and no path from the repository root; every cited file must exist and every file in `references/` and `templates/` must be cited.
+- Give each rigid rule its reason in a few words: a bare rule is read as a word list, a rule with its reason is read as a criterion.
+- Mechanical checks go in a script; the prose keeps only the judgment calls.
 - Scripts: standalone, no external dependency if possible, with built-in help and English error messages.
+- Script exit codes: 0 for a clean result, 1 for findings, 2 for "no verdict" (usage error, missing or incomplete input). A script whose result gates a decision never reports a clean result on incomplete data: it exits 2 and says what is missing.
+- Risky actions: when a skill leads to an action that is hard to undo or touches shared systems (production change, data deletion, rollback across environments), add a step that has the action reviewed by a fresh context before it runs: a subagent if the platform offers one, otherwise the user. Give the reviewer the command and its expected impact, not the conclusion that led to it, and ask what it breaks and how to undo it. One round only.
 
 ## Resources
 

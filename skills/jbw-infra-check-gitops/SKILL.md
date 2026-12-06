@@ -1,9 +1,9 @@
 ---
 name: jbw-infra-check-gitops
-description: Checks a change in an ArgoCD GitOps repository (Kustomize, Helm, plain manifests) before it is merged, with a script for universal rules (plain secrets, missing paths, unpinned images and charts, broken kustomizations) and a review against the repository's own documented conventions. Use when the user asks to check, validate or review a GitOps change, a new application or a manifest before a commit, merge or pull request, or asks whether the GitOps repository is consistent.
+description: Checks a change in an ArgoCD GitOps repository (Kustomize, Helm, plain manifests) before it is merged, with a script for universal rules (plain secrets, missing paths, unpinned images and charts, broken kustomizations) and a review against the repository's own documented conventions. Use when the user asks to check, validate or review a GitOps change, a new application or a manifest before a commit, merge or pull request, or asks whether the GitOps repository is consistent. Not for creating an application (jbw-infra-generate-app) or a live failure on the cluster (jbw-infra-diagnose-argocd).
 metadata:
   author: jbwittner
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # GitOps change check

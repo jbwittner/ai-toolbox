@@ -24,6 +24,8 @@ const DIRS_TO_CITE = ['references', 'templates'];
 
 // Markers that show trigger situations in the description.
 const TRIGGER_MARKERS = /(use (it |this skill )?(when|if|for|to|whenever)|when the user|whenever|as soon as)/i;
+// Markers that show near misses (close requests that must not load the skill).
+const NEAR_MISS_MARKERS = /\b(not for|not when|do not use|don't use)\b/i;
 const VAGUE_TERMS = [
   'various', 'miscellaneous', 'stuff', 'things', 'etc.', 'and more', 'general help', 'any kind of',
   'generic utility', 'general tasks', 'multi-purpose', 'and so on',
@@ -359,6 +361,9 @@ function validateSkill(skillDir, convention) {
     if (!TRIGGER_MARKERS.test(description)) {
       warn('description', 'no explicit trigger situation: add "Use when..." followed by concrete cases');
     }
+    if (!NEAR_MISS_MARKERS.test(description)) {
+      warn('description', 'no near miss: end with "Not for..." and the close requests that belong elsewhere, with the sibling skill in parentheses');
+    }
     const lower = description.toLowerCase();
     const vague = VAGUE_TERMS.filter((t) => lower.includes(t));
     if (vague.length) warn('description', `vague terms: ${vague.map((t) => `"${t}"`).join(', ')}`);
@@ -540,7 +545,7 @@ Checks:
   - name: kebab-case, <= ${MAX_NAME_LENGTH} characters, equal to the directory,
     format <prefix><domain>-<verb>[-<object>] with domain and verb from the vocabulary
   - description: present, ${MIN_DESCRIPTION_LENGTH} to ${MAX_DESCRIPTION_LENGTH} characters, no angle brackets,
-    with trigger situations ("Use when..."), no vague terms, third person
+    with trigger situations ("Use when..."), near misses ("Not for..."), no vague terms, third person
   - non-empty body, <= ${MAX_BODY_LINES} lines recommended, no platform tool names
   - paths relative to the skill root; cited files exist;
     files in references/ and templates/ are cited

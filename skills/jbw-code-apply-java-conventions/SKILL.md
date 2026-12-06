@@ -1,9 +1,9 @@
 ---
 name: jbw-code-apply-java-conventions
-description: "Develops a user story in a Java and Spring Boot service following the team's conventions: scoping with numbered acceptance criteria, a test matrix and an approved plan, the component's architecture style (hexagonal or layered), REST, errors and security, Flyway migrations, resilience, readable code, unit and integration test conventions, and quality gates (tests through verify, 80 percent coverage of added lines, Sonar, Spotless). Use when the user asks to implement, develop or fix a user story, ticket or feature in a Java or Spring Boot codebase, to add an endpoint, a Kafka consumer, a Feign client or a Flyway migration, to write unit or integration tests in Java, or to check that a Java change is done."
+description: "Develops a user story in a Java and Spring Boot service following the team's conventions: scoping with numbered acceptance criteria, a test matrix and an approved plan, the component's architecture style (hexagonal or layered), REST, errors and security, Flyway migrations, resilience, readable code, unit and integration test conventions, and quality gates (tests through verify, 80 percent coverage of added lines, Sonar, Spotless). Use when the user asks to implement, develop or fix a user story, ticket or feature in a Java or Spring Boot codebase, to add an endpoint, a Kafka consumer, a Feign client or a Flyway migration, to write unit or integration tests in Java, or to check that a Java change is done. Not for code in another language, a JDK or Spring Boot upgrade, or Git work alone (jbw-git-apply-conventions)."
 metadata:
   author: jbwittner
-  version: "0.1.0"
+  version: "0.1.1"
   depends-on: "jbw-git-apply-conventions"
 ---
 

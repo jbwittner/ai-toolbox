@@ -1,6 +1,6 @@
 ---
 name: jbw-<domain>-<verb>[-<object>]
-description: <Action verb> <object> to <result>. Use when <concrete situation 1>, <concrete situation 2> or <concrete situation 3>.
+description: <Action verb> <object> to <result>. Use when <concrete situation 1>, <concrete situation 2> or <concrete situation 3>. Not for <close request> (<sibling skill>).
 metadata:
   author: <author>
   version: "0.1.0"
@@ -11,7 +11,7 @@ metadata:
 How to use this template (remove from the final skill):
 - Replace every <...>; the skill folder has exactly the same name as `name`.
 - Domain and verb: taken from references/naming-convention.json of jbw-skill-forge; object optional.
-- The description is the only text read to decide triggering: action + concrete situations.
+- The description is the only text read to decide triggering: action + concrete situations + near misses ("Not for..."). Say when, not how. Keep quoted user phrasings in the language they are typed in.
 - No platform-specific tool name in the steps: describe the action.
 - Paths relative to the skill root; remove unused "Resources" entries.
 - Also create tests/test-cases.json (format: jbw-skill-forge checklist).
