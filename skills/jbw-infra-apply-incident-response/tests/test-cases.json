@@ -1,0 +1,41 @@
+{
+  "skill": "jbw-infra-apply-incident-response",
+  "cases": [
+    {
+      "id": "positive-01",
+      "type": "positive",
+      "query": "c'est down en prod, le site renvoie des 502 depuis le déploiement de 14h",
+      "expected": "The skill triggers, states the impact and the deploy inside the window first, starts a timestamped timeline, proposes the revert by default with how to undo it, and waits for approval before any change."
+    },
+    {
+      "id": "positive-02",
+      "type": "positive",
+      "query": "The latency alert on the payments API fires since 10 minutes, what do we do?",
+      "expected": "The skill triggers, assesses who is affected, investigates one hypothesis at a time with read-only commands and evidence, and saves logs, describe output and events before proposing a restart."
+    },
+    {
+      "id": "positive-03",
+      "type": "positive",
+      "query": "Everything is back, write the postmortem of this morning's outage.",
+      "expected": "The skill triggers, checks the symptom metric has been back to normal for 15 minutes, then writes a blameless postmortem from the template with the timeline, root cause and evidence, ending with prevention items."
+    },
+    {
+      "id": "negative-01",
+      "type": "negative",
+      "query": "ArgoCD shows the staging app OutOfSync since my merge, nobody uses it yet.",
+      "expected": "The skill does not trigger: an app out of sync with no user impact belongs to jbw-infra-diagnose-argocd."
+    },
+    {
+      "id": "negative-02",
+      "type": "negative",
+      "query": "My unit test fails locally with a NullPointerException, can you help?",
+      "expected": "The skill does not trigger: a local bug has no production impact."
+    },
+    {
+      "id": "negative-03",
+      "type": "negative",
+      "query": "Plan the database upgrade we do next Tuesday night.",
+      "expected": "The skill does not trigger: a planned change follows the normal review flow, not incident response."
+    }
+  ]
+}
