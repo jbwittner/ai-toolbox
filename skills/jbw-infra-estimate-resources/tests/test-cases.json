@@ -1,0 +1,41 @@
+{
+  "skill": "jbw-infra-estimate-resources",
+  "cases": [
+    {
+      "id": "positive-01",
+      "type": "positive",
+      "query": "on peut réduire la RAM de paperless ? elle demande 4Gi et j'ai l'impression qu'elle en utilise 1",
+      "expected": "The skill triggers, checks the series exist, measures memory p99 and peak, OOM kills and restarts over a window that starts after the real traffic, recommends request and limit with the stated factors, and runs node_fit.py before proposing any change."
+    },
+    {
+      "id": "positive-02",
+      "type": "positive",
+      "query": "The worker cluster has 3 half-empty nodes, what can we tighten to free one?",
+      "expected": "The skill triggers, measures the main workloads, simulates the changes with node_fit.py (calibration first, structural changes first), and only proposes the changes that save at least one node alone."
+    },
+    {
+      "id": "positive-03",
+      "type": "positive",
+      "query": "Was Thanos store-gateway ever OOMKilled, and how much memory does it really need?",
+      "expected": "The skill triggers, reports OOM kills first, and sizes memory on RSS instead of the working set because the workload maps files in memory, stating the metric on the first line."
+    },
+    {
+      "id": "negative-01",
+      "type": "negative",
+      "query": "Le pod de prod est OOMKilled en boucle depuis 5 minutes, le site est down !",
+      "expected": "The skill does not trigger: a live outage belongs to jbw-infra-apply-incident-response; sizing comes after the incident."
+    },
+    {
+      "id": "negative-02",
+      "type": "negative",
+      "query": "My new pod stays Pending with 'Insufficient memory', why?",
+      "expected": "The skill does not trigger: a pod that does not start belongs to jbw-infra-diagnose-argocd."
+    },
+    {
+      "id": "negative-03",
+      "type": "negative",
+      "query": "How much CPU should the GitLab runners get for our CI jobs?",
+      "expected": "The skill does not trigger: CI runner sizing is out of scope."
+    }
+  ]
+}
