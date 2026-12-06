@@ -1,9 +1,9 @@
 ---
 name: jbw-git-apply-conventions
-description: "Applies Git conventions when the user asks for Git work: picks or creates the branch (feature/, fix/, hotfix/), writes messages as label(TICKET): message with a ticket or label: message without one, commits in small steps, checks messages with a script, pushes only when asked and never force-pushes without explicit confirmation, and opens pull requests only on request. Use when the user asks to start work on a ticket in a new branch, to create a branch, to commit or push their work, to check the commit messages of the session, or to open a pull request."
+description: "Applies Git conventions when the user asks for Git work: picks or creates the branch (feature/, fix/, hotfix/), writes messages as label(TICKET): message with a ticket or label: message without one, commits in small steps, checks messages with a script, pushes only when asked and never force-pushes without explicit confirmation, and opens pull requests only on request. Use when the user asks to start work on a ticket in a new branch, to create a branch, to commit or push their work, to check the commit messages of the session, or to open a pull request. Not for a coding task with no Git request, merge conflicts, history rewriting, or reviewing an existing pull request."
 metadata:
   author: jbwittner
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Git conventions
@@ -92,6 +92,7 @@ Examples: `fix(SHOP-482): fix VAT rounding on discounts`, `feat: add CSV export 
 - Tests stay in the same commit as the code they check; `test` is only for tests added on their own.
 - Bulk formatting goes in a separate commit, never mixed with a functional change.
 - No single commit at the end of the task: commit as soon as a unit is ready.
+- When a change adds or changes a flag, an option or a visible behavior, update the README or the user documentation in the same commit, so the history never shows the feature without its documentation.
 
 ## Expected output
 

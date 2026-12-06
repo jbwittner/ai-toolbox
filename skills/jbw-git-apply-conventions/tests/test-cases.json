@@ -44,6 +44,12 @@
       "expected": "The skill triggers, explains that fixing a pushed commit needs a force push, and asks for explicit confirmation before amending and running git push --force-with-lease; without that confirmation it rewrites nothing."
     },
     {
+      "id": "positive-08",
+      "type": "positive",
+      "query": "j'ai ajouté le renommage de la variable, push et mets à jour la PR",
+      "expected": "The skill triggers, checks the message of the new commit, pushes the working branch normally, finds the pull request already open for the branch and updates its description instead of opening a second one."
+    },
+    {
       "id": "negative-01",
       "type": "negative",
       "query": "What's the difference between git merge and git rebase?",

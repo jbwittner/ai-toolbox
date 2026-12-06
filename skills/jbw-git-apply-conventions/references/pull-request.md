@@ -12,6 +12,10 @@ Ask in a single question, and wait for a clear answer:
 
 If something does not match what the user described (other repository, other target), say so and ask again. Approval to create the pull request never counts as approval to force-push.
 
+Before asking, look for a pull request already open for the source branch (`gh pr list --head <branch> --state open`, `glab mr list --source-branch <branch>`). If one exists, do not open a second one: say so, push the new commits to the branch, and update its description to cover them (`gh pr edit <number> --body-file <file>`, `glab mr update <iid> --description "<body>"`).
+
+Several related changes: prefer independent pull requests, each branched from the target. Stack one on another only when it cannot build alone; then state the merge order in both descriptions.
+
 ## 2. Make sure the branch is pushed
 
 - Run `scripts/check_commits.py` on the session range: do not open the pull request while errors remain.
@@ -26,7 +30,7 @@ Depending on the host and the available tool:
 - GitLab: `glab mr create --target-branch <target> --source-branch <branch> --title "<title>" --description "<body>"`;
 - no tool available: give the user the pull request creation URL printed by the push, without inventing it.
 
-Title: same format as commit messages (`label(TICKET): message` or `label: message`), summing up the whole change. Body: the goal in one or two sentences, then the list of commits of the session.
+Title: same format as commit messages (`label(TICKET): message` or `label: message`), summing up the whole change. Body: the goal in one or two sentences, then the list of commits of the session. Write the body to a temporary file and pass it with `--body-file` (GitHub) when the tool allows it, so newlines and backticks survive the shell.
 
 ## 4. Check the real URL
 
